@@ -55,7 +55,7 @@ export const BENTUK = {
   // Dipakai di cerita Cubing.id
   satu: () => ({ u: 34, l: 'titik', d: susun(i => [0, 0, 0, ...PUTIH, i < 40 ? 1 : 0]) }),
   // Titik di sekitar tulisan dibuat samar supaya kalimatnya tetap terbaca.
-  ramai: () => ({ u: 2.7, l: 'layar', tetap: 1, d: susun(i => { const [x, y] = sebar[i], j = Math.hypot(x / .95, y / .36); return [x, y, (acak() - .5) * .3, ...(i % 9 === 0 ? EMAS : i % 5 === 0 ? LANGIT : PUTIH), (.55 + acak() * .45) * Math.max(.1, Math.min(1, (j - .72) * 2.4))]; }) }),
+  ramai: () => ({ u: 2.7, l: 'layar', tetap: 1, k: 2, d: susun(i => { const [x, y] = sebar[i], j = Math.hypot(x / .95, y / .36); return [x, y, (acak() - .5) * .3, ...(i % 9 === 0 ? EMAS : i % 5 === 0 ? LANGIT : PUTIH), (.55 + acak() * .45) * Math.max(.1, Math.min(1, (j - .72) * 2.4))]; }) }),
   rubik,
   waktu: () => lukisan(x => kata(x, '9,87', P, 430, 450, 300), 2.9, 'l', 600),
   // 1.000 titik emas jadi angka, sisanya tetap ramai di belakang.
