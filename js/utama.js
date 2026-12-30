@@ -216,6 +216,17 @@ let bukaProyek;
     b.tabIndex = i ? -1 : 0;
   });
 }
+// Nama di bar: diketuk, bar mengecil jadi pil, diam tiga detik, lalu melebar sendiri. Ketuk lagi untuk melebarkannya langsung.
+{
+  const bar = $('.bar'); let jam;
+  const siap = () => !bar.getAnimations({ subtree: true }).some(a => a.animationName === 'kekiri' || a.animationName === 'susul');
+  $('.nama', bar).addEventListener('click', () => {
+    if (tenang || !siap()) return;
+    clearTimeout(jam);
+    if (bar.classList.toggle('sempit')) jam = setTimeout(() => bar.classList.remove('sempit'), 3900);
+  });
+}
+
 // Tautan proyek di Keahlian dan Tentang membuka lembar yang sama, tumbuh dari tempat yang diketuk.
 $$('[data-buka-dari]').forEach(a => a.onclick = e => { const el = a.classList.contains('petak') ? a : $('img', a); asal[a.dataset.bukaDari] = el; el === a || (el.tabIndex = -1); bukaProyek(e, a); });
 
