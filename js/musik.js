@@ -35,11 +35,17 @@ const tampil = () => {
 let kendali, siapkan;
 const spotify = () => siapkan ||= new Promise((ok, gagal) => {
   window.onSpotifyIframeApiReady = api => api.createController($('#spotify'), { uri: 'spotify:track:' + lagu[0].spotify, width: '100%', height: 80 }, c => {
-    let jalan = false;
+    let jalan = false, posisi = 0, panjang = 0, kapan = 0;
+    // Cuplikan yang habis tidak selalu memberi kabar, jadi dilihat dari posisi terakhirnya.
+    setInterval(() => {
+      const diam = performance.now() - kapan;
+      if (!jalan || !main || !lagu[kini].spotify || document.hidden || diam < 2500) return;
+      if (posisi + diam >= panjang - 500 || posisi > 27000 && posisi < 31000) { jalan = bunyi = false; putar(kini + 1); }
+    }, 1000);
     c.addListener('ready', () => { kendali = c; ok(c); });
     c.addListener('playback_update', ({ data: d }) => {
       if (!lagu[kini].spotify) return;
-      if (!d.isPaused && !d.isBuffering && d.position > 0) { clearTimeout(jaga); jalan = bunyi = main = true; tampil(); }
+      if (!d.isPaused && !d.isBuffering && d.position > 0) { clearTimeout(jaga); posisi = d.position; panjang = d.duration; kapan = performance.now(); if (!jalan || !main) { jalan = bunyi = main = true; tampil(); } bunyi = true; }
       else if (d.isPaused && jalan) {
         jalan = bunyi = false;
         if (d.duration && d.position >= d.duration - 900 || d.position === 0) { if (main) putar(kini + 1); } else if (!document.hidden) { main = false; tampil(); }
