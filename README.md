@@ -9,13 +9,13 @@
 ## Proyek
 
 <p align="center">
-<a href="https://lakaishagbscoding.vercel.app/#cubingid"><img src="gambar/profil/cubingid.webp" width="98.6%" alt="Cubing.id, platform lomba online dengan web dan aplikasi Android, 10 ribu pengguna. Laravel dan Flutter"></a>
-<a href="https://lakaishagbscoding.vercel.app/#barubelajar"><img src="gambar/profil/barubelajar.webp" width="49%" alt="Barubelajar.id, kelas singkat, kuis, dan sertifikat. Laravel, proyek tim"></a>
-<a href="https://lakaishagbscoding.vercel.app/#kerjain"><img src="gambar/profil/kerjain.webp" width="49%" alt="Kerjain, meja kerja harian untuk Windows. Rust"></a>
-<a href="https://lakaishagbscoding.vercel.app/#hafalin"><img src="gambar/profil/hafalin.webp" width="49%" alt="Hafalin, hafalan kosakata untuk bahasa apa pun. Flutter"></a>
-<a href="https://lakaishagbscoding.vercel.app/#rapiin"><img src="gambar/profil/rapiin.webp" width="49%" alt="Rapiin, merapikan isi laptop dengan aman. Rust"></a>
-<a href="https://lakaishagbscoding.vercel.app/#simag"><img src="gambar/profil/simag.webp" width="49%" alt="SIMAG-BPN, sistem magang kantor ATR/BPN. Laravel, proyek tim"></a>
-<a href="https://lakaishagbscoding.vercel.app/#cubingcoach"><img src="gambar/profil/cubingcoach.webp" width="49%" alt="CubingCoach, menilai solve rubik dengan logika fuzzy. JavaScript, proyek tim"></a>
+<a href="https://lakaishagbscoding.vercel.app/#cubingid"><img src="gambar/profil/cubingid.svg" width="98.6%" alt="Cubing.id, platform lomba online dengan web dan aplikasi Android, 10 ribu pengguna. Laravel dan Flutter"></a>
+<a href="https://lakaishagbscoding.vercel.app/#barubelajar"><img src="gambar/profil/barubelajar.svg" width="49%" alt="Barubelajar.id, kelas singkat, kuis, dan sertifikat. Laravel, proyek tim"></a>
+<a href="https://lakaishagbscoding.vercel.app/#kerjain"><img src="gambar/profil/kerjain.svg" width="49%" alt="Kerjain, meja kerja harian untuk Windows. Rust"></a>
+<a href="https://lakaishagbscoding.vercel.app/#hafalin"><img src="gambar/profil/hafalin.svg" width="49%" alt="Hafalin, hafalan kosakata untuk bahasa apa pun. Flutter"></a>
+<a href="https://lakaishagbscoding.vercel.app/#rapiin"><img src="gambar/profil/rapiin.svg" width="49%" alt="Rapiin, merapikan isi laptop dengan aman. Rust"></a>
+<a href="https://lakaishagbscoding.vercel.app/#simag"><img src="gambar/profil/simag.svg" width="49%" alt="SIMAG-BPN, sistem magang kantor ATR/BPN. Laravel, proyek tim"></a>
+<a href="https://lakaishagbscoding.vercel.app/#cubingcoach"><img src="gambar/profil/cubingcoach.svg" width="49%" alt="CubingCoach, menilai solve rubik dengan logika fuzzy. JavaScript, proyek tim"></a>
 </p>
 
 ## Kontak
