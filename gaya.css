@@ -26,11 +26,26 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-t
    Nama digeser dengan `left`, sama seperti pilnya, supaya keduanya bergerak di bingkai yang sama. */
 .bar{--pegas:cubic-bezier(.3,1.1,.4,1);--pegas:linear(0,0.0234,0.0823,0.1627,0.2541,0.3489,0.4419,0.5296,0.6097,0.6813,0.7439,0.7976,0.8430,0.8807,0.9115,0.9363,0.9559,0.9712,0.9828,0.9914,0.9977,1.0020,1.0049,1.0066,1.0075,1.0077,1.0076,1.0071,1.0065,1.0058,1.0051,1.0044,1.0037,1.0031,1.0025,1.0020,1.0016,1.0012,1.0009,1.0007,1);--tepi:calc(50% - 66px);--geser:calc(min(840px,100vw - 28px)/2 - 58px)}
 .bar::before{animation:pil .8s var(--pegas) .1s backwards,lebar 1.4s var(--pegas) 1.05s backwards;transition:left 1.4s var(--pegas),right 1.4s var(--pegas)}
-.bar .nama{position:relative;left:0;animation:pil .8s var(--pegas) .1s backwards,kekiri 1.4s var(--pegas) 1.05s backwards;transition:left 1.4s var(--pegas)}
+.bar .nama{position:relative;left:0;animation:pil .8s var(--pegas) .1s backwards,kekiri 1.4s var(--pegas) 1.05s backwards;transition:left 1.4s var(--pegas),opacity .3s,scale .45s var(--per),filter .3s}
 .bar>nav:not(.menu)>a,.putar,.bar>.tema,.bar>.tombol{animation:susul .75s cubic-bezier(.2,.7,.2,1) calc(1.05s + var(--t)) backwards;transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--t),scale .75s cubic-bezier(.2,.7,.2,1) var(--t),filter .75s cubic-bezier(.2,.7,.2,1) var(--t),visibility 0s var(--t),transform .35s var(--per),background .2s}
 .bar>nav>a:nth-child(4){--t:.27s}.bar>nav>a:nth-child(3){--t:.31s}.bar>nav>a:nth-child(2){--t:.4s}.bar>nav>a:nth-child(1){--t:.52s}.putar{--t:.34s}.bar>.tema{--t:.44s}.bar>.tombol{--t:.56s}
 .bar.sempit::before{left:var(--tepi);right:var(--tepi)}.bar.sempit .nama{left:var(--geser)}
 .bar.sempit>nav:not(.menu)>a,.bar.sempit>.putar,.bar.sempit>.tema,.bar.sempit>.tombol{opacity:0;scale:.8;filter:blur(6px);visibility:hidden;transition:opacity .28s,scale .28s,filter .28s,visibility 0s .28s}
+/* Saat jadi pil, namanya berganti wajah yang ngambek: menatap, cemberut, buang muka, mengintip, lalu buang muka lagi. */
+.bar.ngambek .nama{opacity:0;scale:.6;filter:blur(5px)}
+.bar.ngambek{animation:hmph 3.3s both}
+.wajah{position:absolute;left:50%;top:50%;width:88px;translate:-50% -50%;overflow:visible;pointer-events:none;opacity:0;scale:.5;filter:blur(5px);transition:opacity .25s,scale .5s var(--per),filter .25s}
+.ngambek .wajah{opacity:1;scale:1;filter:blur(0)}
+.wajah *{transform-box:fill-box;transform-origin:50% 50%}
+.mata ellipse{fill:var(--tinta)}.mata circle{fill:var(--kertas)}.pipi{fill:#ff7d9c;opacity:0}.alis,.mulut{fill:none;stroke:var(--tinta);stroke-width:3.4;stroke-linecap:round}.alis{opacity:0}
+.ngambek .toleh{animation:toleh 3.3s both}.ngambek .lirik{animation:lirik 3.3s both}.ngambek .mata{animation:kedip 3.3s both}.ngambek .alis{animation:alis 3.3s both}.ngambek .pipi{animation:pipi 3.3s both}.ngambek .mulut{animation:mulut 3.3s both}
+@keyframes hmph{0%,20%{transform:none}25%{transform:scale(1.07,.93)}30%{transform:translateX(-7px) rotate(-2.5deg)}34%{transform:translateX(5px) rotate(1.5deg)}39%,100%{transform:none}}
+@keyframes toleh{0%,26%{transform:none}35%,58%{transform:translateX(-12px) rotate(-5deg)}65%,70%{transform:translateX(-3px)}78%,90%{transform:translateX(12px) rotate(5deg)}100%{transform:none}}
+@keyframes lirik{0%,26%{transform:none}35%,54%{transform:translateX(-5px)}62%,71%{transform:translateX(3px)}79%,90%{transform:translateX(5px)}100%{transform:none}}
+@keyframes kedip{0%{transform:scaleY(.18)}6%,11%{transform:none}13.5%{transform:scaleY(.18)}16%,20%{transform:none}25%,44%{transform:scaleY(.82)}46.5%{transform:scaleY(.18)}49%,72%{transform:scaleY(.82)}76%,93%{transform:scaleY(.22)}100%{transform:scaleY(.22)}}
+@keyframes alis{0%,19%{opacity:0;transform:translateY(-6px)}25%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes pipi{0%,22%{opacity:0;transform:scale(.6)}32%,90%{opacity:.75;transform:none}100%{opacity:0;transform:none}}
+@keyframes mulut{0%,19%{transform:scale(.45,.2)}26%{transform:scale(1.15)}31%,48%{transform:none}51%{transform:scale(.7,1.1)}54%,90%{transform:none}100%{transform:scale(.45,.2)}}
 @keyframes pil{from{opacity:0;scale:.4}}
 @keyframes lebar{from{left:var(--tepi);right:var(--tepi)}}
 @keyframes kekiri{from{left:var(--geser)}}

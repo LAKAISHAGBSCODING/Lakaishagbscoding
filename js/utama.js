@@ -228,14 +228,19 @@ let bukaProyek;
     b.tabIndex = i ? -1 : 0;
   });
 }
-// Nama di bar: diketuk, bar mengecil jadi pil, diam tiga detik, lalu melebar sendiri. Ketuk lagi untuk melebarkannya langsung.
+// Nama di bar: diketuk, bar mengecil jadi pil, namanya jadi wajah yang ngambek, lalu semuanya kembali sendiri. Ketuk lagi untuk melebarkannya langsung.
 {
-  const bar = $('.bar'); let jam;
+  const bar = $('.bar'); let jam = [];
   const siap = () => !bar.getAnimations({ subtree: true }).some(a => a.animationName === 'kekiri' || a.animationName === 'susul');
+  const nanti = (ms, f) => jam.push(setTimeout(f, ms));
   $('.nama', bar).addEventListener('click', () => {
     if (tenang || !siap()) return;
-    clearTimeout(jam);
-    if (bar.classList.toggle('sempit')) jam = setTimeout(() => bar.classList.remove('sempit'), 3900);
+    jam.forEach(clearTimeout); jam = [];
+    if (bar.classList.contains('sempit')) return bar.classList.remove('sempit', 'ngambek');
+    bar.classList.add('sempit');
+    nanti(480, () => bar.classList.add('ngambek'));
+    nanti(3720, () => bar.classList.remove('ngambek'));
+    nanti(4150, () => bar.classList.remove('sempit'));
   });
 }
 
