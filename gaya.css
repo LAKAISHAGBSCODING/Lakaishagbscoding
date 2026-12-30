@@ -160,6 +160,7 @@ h1 .nada{width:.47em;height:.7em;margin-top:.105em;color:#8fdcff}
 .coba input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0c1b3340}.coba input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0c1b3340}
 .saran{min-height:52px;margin-top:14px;font-size:16px;line-height:1.4}.saran p+p{margin-top:6px}
 
+.proyek,.ahli,.tentang{scroll-margin-top:calc(clamp(72px,8vw,112px)*-.88)}
 /* Keahlian: pilih bahasa di kiri, kode aslinya tampil di kanan */
 .ahli,.tentang{max-width:1128px;margin:auto;padding:clamp(72px,8vw,112px) 24px 0}.ahli h2,.tentang h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:24px}
 .papan{--p:#ffb27a;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);height:452px;padding:clamp(20px,3vw,36px);padding-right:0;border-radius:40px;background:var(--p);overflow:hidden;transition:background .5s}
