@@ -4,7 +4,7 @@ const teman = document.querySelector('.teman'), bar = document.querySelector('.b
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const berkursor = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const kelas = (n, v) => teman.classList.toggle(n, v);
-  let x = innerWidth / 2, y = 43, vx = 0, vy = 0, kursor = null, tujuan = null, jalan = false, lalu = 0, jam = [], diam;
+  let x = innerWidth / 2, y = 43, vx = 0, vy = 0, kursor = null, tujuan = null, pandang = null, jalan = false, lalu = 0, jam = [], diam;
 
   // Titik di sekitar tengah pil, dan tempat menunggu di dekat kursor.
   const pil = (dx, dy) => () => { const r = bar.getBoundingClientRect(); return [innerWidth / 2 + dx, r.top + r.height / 2 + dy]; };
@@ -17,7 +17,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   const gambar = () => {
     teman.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${Math.max(-24, Math.min(24, vx * .035)).toFixed(1)}deg)`;
-    const lihat = tujuan ? pil(0, 0)() : kursor || [x, y], a = lihat[0] - x, b = lihat[1] - y, j = Math.hypot(a, b) || 1, k = Math.min(1, j / 40);
+    const lihat = tujuan ? (pandang || pil(0, 0))() : kursor || [x, y], a = lihat[0] - x, b = lihat[1] - y, j = Math.hypot(a, b) || 1, k = Math.min(1, j / 40);
     teman.style.setProperty('--lx', (a / j * 3.2 * k).toFixed(1) + 'px'); teman.style.setProperty('--ly', (b / j * 2.4 * k).toFixed(1) + 'px');
   };
   const langkah = w => {
@@ -37,7 +37,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     s.animate([{ transform: `translate(${x}px,${y - 14}px) scale(.2)`, opacity: 0 }, { transform: `translate(${x + ke * .4}px,${y - 30}px) scale(1.15)`, opacity: 1, offset: .35 }, { transform: `translate(${x + ke}px,${py - 26}px) scale(.7)`, opacity: 0 }], { duration: 950, easing: 'ease-out' }).onfinish = () => s.remove();
   };
 
-  const naskah = daftar => { jam.forEach(clearTimeout); jam = []; kelas('gembira', false); kelas('tidur', false); clearTimeout(diam); daftar.forEach(([ms, f]) => jam.push(setTimeout(f, ms))); };
+  const naskah = daftar => { jam.forEach(clearTimeout); jam = []; kelas('gembira', false); kelas('tidur', false); kelas('ajak', false); pandang = null; clearTimeout(diam); daftar.forEach(([ms, f]) => jam.push(setTimeout(f, ms))); };
   const ke = (dx, dy) => () => { tujuan = pil(dx, dy); terbang(); };
   const senang = v => () => kelas('gembira', v);
 
@@ -45,8 +45,23 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   teman.hidden = false; kelas('pergi', true); gambar();
   naskah([[420, () => { kelas('pergi', false); ke(98, -2)(); }], [800, () => { senang(true)(); lompat(); }], [1500, () => { senang(false)(); pulang(); }]]);
 
+  // Sekali setelah bar terbuka: mencolek nama dua kali dan mengajak mengekliknya. Batal kalau pengunjung sudah mengekliknya duluan.
+  const nama = bar.querySelector('.nama'), balon = teman.querySelector('.balon'); balon.textContent = berkursor ? 'Klik ini' : 'Ketuk ini';
+  const bawahNama = d => () => { const r = nama.getBoundingClientRect(); return [r.left + r.width / 2, bar.getBoundingClientRect().bottom + d]; };
+  const dekati = d => () => { tujuan = bawahNama(d); pandang = bawahNama(-30); terbang(); };
+  const colek = () => { dekati(4)(); jam.push(setTimeout(() => {
+    nama.animate({ transform: ['none', 'translateY(-5px) scale(1.09)', 'none'], offset: [0, .35, 1] }, { duration: 500, easing: 'ease-out' });
+    nama.animate([{ opacity: .38, transform: 'scale(.7)' }, { opacity: 0, transform: 'scale(1.18)' }], { duration: 700, easing: 'ease-out', pseudoElement: '::after' });
+  }, 150), setTimeout(dekati(28), 260)); };
+  let ajakan = setTimeout(() => {
+    if (document.querySelector('dialog[open]')) return;
+    if (!berkursor) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
+    naskah([[0, dekati(28)], [750, () => kelas('ajak', true)], [1000, colek], [1850, colek], [3250, () => kelas('ajak', false)], [3500, () => { pandang = null; pulang(); }]]);
+  }, 4200);
+
   // Pil diketuk: menyapa dari kanan, dicuekin, pindah ke kiri lewat bawah, dicuekin lagi, memberi hati, akhirnya baikan.
   addEventListener('pil', e => {
+    clearTimeout(ajakan);
     if (!e.detail) { naskah([]); return pulang(); }
     if (!berkursor && teman.classList.contains('pergi')) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
     naskah([[150, ke(100, 2)], [1000, lompat], [2000, ke(0, 62)], [2260, ke(-100, 2)], [2900, cinta], [3120, cinta], [3250, () => { senang(true)(); lompat(); }], [4000, senang(false)]]);

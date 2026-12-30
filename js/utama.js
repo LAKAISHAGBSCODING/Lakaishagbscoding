@@ -234,8 +234,10 @@ let bukaProyek;
   const siap = () => !bar.getAnimations({ subtree: true }).some(a => a.animationName === 'kekiri' || a.animationName === 'susul');
   const kabari = v => dispatchEvent(new CustomEvent('pil', { detail: v })); // didengar kunang-kunang di teman.js
   const nanti = (ms, f) => jam.push(setTimeout(f, ms));
-  $('.nama', bar).addEventListener('click', () => {
-    if (tenang || !siap()) return;
+  $('.nama', bar).addEventListener('click', e => {
+    if (tenang) return; // tanpa animasi, nama tetap jadi tautan ke atas
+    e.preventDefault();
+    if (!siap()) return;
     jam.forEach(clearTimeout); jam = [];
     if (bar.classList.contains('sempit')) { bar.classList.remove('sempit', 'ngambek', 'pamit'); return kabari(false); }
     bar.classList.add('sempit'); kabari(true);
