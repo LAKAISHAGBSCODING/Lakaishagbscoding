@@ -1,4 +1,4 @@
-<p align="center"><a href="https://lakaishagbscoding.vercel.app"><img src="gambar/profil/kepala.svg" width="100%" alt="Faqih Lakaisha, developer aplikasi desktop, mobile, dan web"></a></p>
+<p align="center"><a href="https://lakaishagbscoding.vercel.app"><img src="gambar/profil/kepala.svg" width="100%" alt="Faqih Lakaisha, membangun aplikasi desktop, mobile, dan web dengan AI"></a></p>
 
 <p align="center">Mahasiswa Ilmu Komputer Universitas Lampung. Saya membuat aplikasi dari rancangan sampai rilis.</p>
 
