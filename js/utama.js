@@ -3,29 +3,84 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const buat = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Pembuka: jendela menegak mengikuti guliran dan sedikit ikut arah kursor.
+// Tumpukan proyek: `p` adalah posisi pecahan yang dikejar pegas menuju `t`. Yang terdekat dengan `p` ada di depan.
+const asal = {};
 {
-  const p = $('.panggung'), tuju = { s: 0, x: 0, y: 0 }, kini = { s: 0, x: 0, y: 0 };
-  let jalan = false;
-  const pasang = () => { for (const k in kini) p.style.setProperty('--' + k, kini[k].toFixed(4)); };
-  const langkah = () => {
-    let sisa = 0;
-    for (const k in kini) { const d = tuju[k] - kini[k]; kini[k] += d * .11; sisa += Math.abs(d); }
-    pasang();
-    if (sisa > .002) requestAnimationFrame(langkah); else jalan = false;
+  const p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
+  let p = 0, v = 0, t = 0, miring = tenang ? 0 : 1, tujuMiring = miring, lalu = 0, jalan = false, tarik = null, depan = 0, geserTadi = false;
+  const mod = n => ((n % N) + N) % N, jarak = i => { const d = mod(i - p); return d > N / 2 ? d - N : d; };
+  const gambar = () => {
+    const l = dek.offsetWidth, sempit = innerWidth < 760;
+    kartu.forEach((k, i) => {
+      const d = jarak(i), a = Math.abs(d), m = Math.min(a, 1), s = Math.sign(d);
+      // Lewat dari samping lalu masuk ke belakang, jadi tidak pernah saling tembus.
+      const x = s * (m * (sempit ? .2 : .3) + Math.max(0, a - 1) * (sempit ? .07 : .13)) * l + Math.sin(m * Math.PI) * s * l * .2;
+      k.style.transform = `translate3d(${x.toFixed(1)}px,${(-m * 6 - Math.max(0, a - 1) * 8).toFixed(1)}px,${(-a * 230).toFixed(1)}px) rotateY(${(-s * m * 13).toFixed(2)}deg)`;
+      k.style.opacity = Math.max(0, Math.min(1, (2.5 - a) * 2)).toFixed(3);
+      k.style.zIndex = 100 - Math.round(a * 10);
+      k.style.visibility = a > 2.5 ? 'hidden' : '';
+    });
+    dek.style.transform = `rotateX(${(miring * 16).toFixed(2)}deg)`;
+    const kini = mod(Math.round(p));
+    if (kini !== depan || !dok[kini].hasAttribute('aria-pressed')) {
+      depan = kini;
+      dok.forEach((b, i) => b.setAttribute('aria-pressed', i === kini));
+      kartu.forEach((k, i) => { k.tabIndex = i === kini ? 0 : -1; });
+      judul.firstElementChild.textContent = kartu[kini].dataset.nama; judul.lastElementChild.textContent = kartu[kini].dataset.ket;
+      judul.classList.remove('ganti'); void judul.offsetWidth; judul.classList.add('ganti');
+    }
   };
-  const mulai = () => { if (!jalan) { jalan = true; requestAnimationFrame(langkah); } };
-  const gulir = () => { const r = p.getBoundingClientRect(), t = innerHeight; tuju.s = Math.min(1, Math.max(0, (t * .82 - r.top) / (t * .62))); mulai(); };
-  if (tenang) { kini.s = 1; pasang(); }
-  else {
-    addEventListener('scroll', gulir, { passive: true }); addEventListener('resize', gulir); gulir();
-    if (matchMedia('(hover: hover)').matches) $('.buka').addEventListener('pointermove', e => { tuju.x = e.clientX / innerWidth * 2 - 1; tuju.y = e.clientY / innerHeight * 2 - 1; mulai(); });
-  }
+  const langkah = w => {
+    let dt = Math.min(.032, (w - lalu) / 1000 || .016); lalu = w;
+    if (!tarik) { for (let i = 0; i < 4; i++) { v += ((t - p) * 130 - v * 20) * dt / 4; p += v * dt / 4; } }
+    miring += (tujuMiring - miring) * Math.min(1, dt * 8);
+    const diam = !tarik && Math.abs(t - p) < .0006 && Math.abs(v) < .004 && Math.abs(tujuMiring - miring) < .002;
+    if (diam) { p = t = mod(t); v = 0; miring = tujuMiring; }
+    gambar();
+    if (diam) jalan = false; else requestAnimationFrame(langkah);
+  };
+  const mulai = () => { if (jalan) return; jalan = true; lalu = performance.now(); requestAnimationFrame(langkah); };
+  const ke = n => { t = n; if (tenang) { p = t = mod(n); v = 0; gambar(); } else mulai(); };
+  const keIndeks = i => { let d = mod(i - Math.round(t)); if (d > N / 2) d -= N; ke(Math.round(t) + d); };
+
+  p0.addEventListener('pointerdown', e => { if (e.button) return; geserTadi = false; tarik = { id: e.pointerId, x: e.clientX, p, x0: e.clientX, w: e.timeStamp, aktif: false }; });
+  addEventListener('pointermove', e => {
+    if (!tarik || e.pointerId !== tarik.id) return;
+    if (!tarik.aktif) { if (Math.abs(e.clientX - tarik.x0) < 7) return; tarik.aktif = geserTadi = true; tarik.x = e.clientX; tarik.p = p; v = 0; p0.setPointerCapture(e.pointerId); p0.classList.add('tarik'); }
+    const baru = tarik.p - (e.clientX - tarik.x) / (dek.offsetWidth * .5), dt = Math.max(1, e.timeStamp - tarik.w) / 1000;
+    v = v * .6 + (baru - p) / dt * .4; p = baru; tarik.w = e.timeStamp; mulai();
+  });
+  const lepas = e => {
+    if (!tarik || e.pointerId !== tarik.id) return;
+    const { aktif, p: awal, w } = tarik; tarik = null; p0.classList.remove('tarik');
+    if (!aktif) return mulai();
+    if (e.timeStamp - w > 90) v = 0;
+    v = Math.max(-9, Math.min(9, v));
+    const dekat = Math.round(awal), arah = p + v * .16 - awal; let n = Math.round(p + v * .16);
+    if (n === dekat && Math.abs(arah) > .16) n += Math.sign(arah);
+    ke(Math.max(dekat - 2, Math.min(dekat + 2, n)));
+  };
+  addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
+  p0.addEventListener('dragstart', e => e.preventDefault());
+  // Yang di samping maju dulu; yang sudah di depan dibuka.
+  kartu.forEach((k, i) => k.addEventListener('click', e => {
+    if (geserTadi || i !== depan) { e.preventDefault(); if (!geserTadi) keIndeks(i); return; }
+    if (k.hash && k.origin === location.origin) { asal[k.dataset.id] = k; bukaProyek(e, k); }
+  }));
+  dok.forEach((b, i) => b.onclick = () => keIndeks(i));
+  $('.buka').addEventListener('keydown', e => { const a = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (a) { e.preventDefault(); ke(Math.round(t) + a); } });
+  let kunci = 0;
+  p0.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (Math.abs(e.deltaX) < 12 || e.timeStamp < kunci) return; kunci = e.timeStamp + 420; ke(Math.round(t) + Math.sign(e.deltaX)); }, { passive: false });
+  const gulir = () => { const r = p0.getBoundingClientRect(); tujuMiring = 1 - Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (innerHeight * .4))); if (Math.abs(tujuMiring - miring) > .002) mulai(); };
+  if (!tenang) { addEventListener('scroll', gulir, { passive: true }); gulir(); }
+  addEventListener('resize', gambar);
+  gambar();
 }
 
+let bukaProyek;
 // Detail proyek: kartu yang diketuk tumbuh menjadi lembar, lalu kembali lagi. Alamatnya ikut berubah supaya tombol kembali jalan.
 {
-  const kartu = id => $(`[data-buka="${id}"]`), lembar = id => $('#d-' + id), ada = id => id && kartu(id);
+  const kartu = id => $(`[data-buka="${id}"]`), sumber = id => asal[id] || kartu(id), lembar = id => $('#d-' + id), ada = id => id && kartu(id);
   let buka = null, antre = Promise.resolve();
   const ganti = async (dari, ke, ubah) => {
     if (tenang || !document.startViewTransition) return ubah();
@@ -38,15 +93,16 @@ const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const id = decodeURIComponent(location.hash.slice(1)), mau = ada(id) ? id : null;
     if (mau === buka) return;
     const lama = buka; buka = mau;
-    if (lama) await ganti(lembar(lama), kartu(lama), () => { lembar(lama).close(); kartu(lama).focus({ preventScroll: true }); });
+    if (lama) await ganti(lembar(lama), sumber(lama), () => { lembar(lama).close(); sumber(lama).focus({ preventScroll: true }); });
     if (mau) {
       await Promise.all($$('img', lembar(mau)).map(i => { i.loading = 'eager'; return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 350))]); }));
-      await ganti(kartu(mau), lembar(mau), () => lembar(mau).showModal());
+      await ganti(sumber(mau), lembar(mau), () => lembar(mau).showModal());
     }
   });
   let dariSini = false;
   const tutup = () => { if (dariSini) { dariSini = false; history.back(); } else { history.replaceState(null, '', location.pathname); cocokkan(); } };
-  $$('[data-buka]').forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); dariSini = true; history.pushState(null, '', a.hash); cocokkan(); });
+  bukaProyek = (e, a) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); dariSini = true; history.pushState(null, '', a.hash); cocokkan(); };
+  $$('[data-buka]').forEach(a => a.onclick = e => { delete asal[a.dataset.buka]; bukaProyek(e, a); });
   $$('.lembar').forEach(d => {
     $('.tutup', d).onclick = tutup;
     d.addEventListener('cancel', e => { e.preventDefault(); tutup(); });
