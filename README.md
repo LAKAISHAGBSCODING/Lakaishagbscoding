@@ -26,4 +26,4 @@
 <a href="https://www.instagram.com/faqihlakaisha_"><img src="gambar/ikon-instagram.svg" width="52" alt="Instagram"></a>
 </p>
 
-<p align="center"><sub>Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.<br>Lagu Kunang-kunang adalah musik orisinal. Lagu lain dan sampul albumnya diputar lewat pemutar resmi Spotify.</sub></p>
+<p align="center"><sub>Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.<br>Terbang Tinggi dan Kunang-kunang adalah musik orisinal. Lagu lain dan sampul albumnya diputar lewat pemutar resmi Spotify.</sub></p>

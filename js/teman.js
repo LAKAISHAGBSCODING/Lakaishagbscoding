@@ -1,5 +1,5 @@
 // Kunang-kunang yang menemani kursor. Saat nama di bar jadi pil, ia mampir dan membujuk wajah yang ngambek.
-// Di layar sentuh ia hanya datang untuk pil itu, lalu pergi lagi.
+// Di layar sentuh ia berkeliling sendiri, mendatangi tempat yang disentuh, dan ikut terbawa saat halaman digulir.
 const teman = document.querySelector('.teman'), bar = document.querySelector('.bar');
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const berkursor = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -9,15 +9,18 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   // Titik di sekitar tengah pil, dan tempat menunggu di dekat kursor.
   const pil = (dx, dy) => () => { const r = bar.getBoundingClientRect(); return [innerWidth / 2 + dx, r.top + r.height / 2 + dy]; };
+  let rumah = [innerWidth - 44, innerHeight * .4], sentuh = 0;
   const dekatKursor = () => {
+    if (!berkursor) return kursor && performance.now() - sentuh < 2600 ? [Math.max(40, Math.min(innerWidth - 40, kursor[0])), Math.max(110, kursor[1] - 74)] : rumah;
     if (!kursor) { const r = bar.getBoundingClientRect(); return [Math.min(r.right + 44, innerWidth - 34), r.right + 78 < innerWidth ? r.top + 32 : r.bottom + 34]; }
 const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 34 ? k - a : h; };
     return [taruh(kursor[0], arah[0], innerWidth), taruh(kursor[1], arah[1], innerHeight)];
   };
-  const bangun = () => { kelas('tidur', false); clearTimeout(diam); diam = setTimeout(() => tujuan || kelas('tidur', true), 7000); };
-  const pulang = () => { tujuan = null; bangun(); if (!berkursor) { tujuan = () => [innerWidth + 60, 120]; jam.push(setTimeout(() => kelas('pergi', true), 500)); } terbang(); };
+  const bangun = () => { kelas('tidur', false); clearTimeout(diam); diam = setTimeout(() => tujuan || kelas('tidur', true), berkursor ? 7000 : 26000); };
+  const pulang = () => { tujuan = null; bangun(); terbang(); };
 
   const gambar = () => {
+    kelas('pinggir', x > innerWidth - 130);
     teman.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${Math.max(-24, Math.min(24, vx * .035)).toFixed(1)}deg)`;
     const lihat = tujuan ? (pandang || pil(0, 0))() : kursor || [x, y], a = lihat[0] - x, b = lihat[1] - y, j = Math.hypot(a, b) || 1, k = Math.min(1, j / 40) * (teman.classList.contains('marah') ? -1 : 1); // ngambek: matanya malah menjauh
     teman.style.setProperty('--lx', (a / j * 3.2 * k).toFixed(1) + 'px'); teman.style.setProperty('--ly', (b / j * 2.4 * k).toFixed(1) + 'px');
@@ -60,7 +63,6 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
   const ajak = () => {
     if (document.hidden || tujuan || document.querySelector('dialog[open],.menu:not([hidden]),.daftar:not([hidden])')) return jadwal(4000);
     jadwal(30000); balon.textContent = (berkursor ? 'Klik ' : 'Ketuk ') + (sudah ? 'lagi' : 'ini');
-    if (!berkursor) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
     naskah([[0, dekati(28)], [750, () => kelas('ajak', true)], [1000, colek], [1850, colek], [3250, () => kelas('ajak', false)], [3500, () => { pandang = null; pulang(); }]]);
   };
   jadwal(4200);
@@ -69,24 +71,24 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
   addEventListener('pil', e => {
     sudah = true; jadwal(30000);
     if (!e.detail) { naskah([]); return pulang(); }
-    if (!berkursor && teman.classList.contains('pergi')) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
     naskah([[150, ke(100, 2)], [1000, lompat], [2000, ke(0, 62)], [2260, ke(-100, 2)], [2900, cinta], [3120, cinta], [3250, () => { senang(true)(); lompat(); }], [4000, senang(false)]]);
   });
 
+  // Kursor yang mendekatinya terus-terusan membuatnya kaget dan kabur, lalu ngambek di kejauhan sampai dibiarkan sebentar.
+  const kabur = () => {
+    naskah([[1100, () => { kelas('takut', false); kelas('marah', true); balon.textContent = 'Hmph!'; }], [1350, () => kelas('ajak', true)], [2900, () => kelas('ajak', false)], [4100, () => { kelas('marah', false); tersinggung = false; pulang(); }]]);
+    tersinggung = true; kelas('takut', true);
+    let a = x - kursor[0], b = y - kursor[1]; const j = Math.hypot(a, b) || 1; a = a / j || 1; b /= j;
+    // Pilih arah lari yang paling jauh dari kursor dan masih di dalam layar.
+    let baik = null, nilai = -1;
+    for (const s of [0, .7, -.7, 1.4, -1.4, 2.2, -2.2, 3.1]) {
+      const c = Math.cos(s), d = Math.sin(s), p = Math.max(44, Math.min(innerWidth - 120, x + (a * c - b * d) * 300)), q = Math.max(44, Math.min(innerHeight - 44, y + (a * d + b * c) * 300));
+      const n = Math.hypot(p - kursor[0], q - kursor[1]) - Math.abs(s) * 14; if (n > nilai) { nilai = n; baik = [p, q]; }
+    }
+    tujuan = () => baik; pandang = () => kursor; terbang();
+  };
+
   if (berkursor) {
-    // Kursor yang mendekatinya terus-terusan membuatnya kaget dan kabur, lalu ngambek di kejauhan sampai dibiarkan sebentar.
-    const kabur = () => {
-      naskah([[1100, () => { kelas('takut', false); kelas('marah', true); balon.textContent = 'Hmph!'; }], [1350, () => kelas('ajak', true)], [2900, () => kelas('ajak', false)], [4100, () => { kelas('marah', false); tersinggung = false; pulang(); }]]);
-      tersinggung = true; kelas('takut', true);
-      let a = x - kursor[0], b = y - kursor[1]; const j = Math.hypot(a, b) || 1; a = a / j || 1; b /= j;
-      // Pilih arah lari yang paling jauh dari kursor dan masih di dalam layar.
-      let baik = null, nilai = -1;
-      for (const s of [0, .7, -.7, 1.4, -1.4, 2.2, -2.2, 3.1]) {
-        const c = Math.cos(s), d = Math.sin(s), p = Math.max(44, Math.min(innerWidth - 120, x + (a * c - b * d) * 300)), q = Math.max(44, Math.min(innerHeight - 44, y + (a * d + b * c) * 300));
-        const n = Math.hypot(p - kursor[0], q - kursor[1]) - Math.abs(s) * 14; if (n > nilai) { nilai = n; baik = [p, q]; }
-      }
-      tujuan = () => baik; pandang = () => kursor; terbang();
-    };
     addEventListener('pointermove', e => {
       if (e.pointerType === 'touch') return;
       const lama = kursor, dt = Math.max(1, e.timeStamp - langkahLalu); langkahLalu = e.timeStamp; kursor = [e.clientX, e.clientY];
@@ -107,5 +109,24 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
       kursor = [e.clientX, e.clientY]; bangun(); if (Math.hypot(x - kursor[0], y - kursor[1]) < 34) kabur(); else lompat();
     });
   }
-  addEventListener('resize', terbang);
+  else {
+    // Pindah tempat tiap beberapa detik, lebih sering di tepi supaya tidak menutupi tulisan.
+    let sisi = 1, kena = false;
+    const keliling = () => {
+      if (!tujuan && !document.hidden && !teman.classList.contains('tidur')) { sisi = Math.random() < .2 ? -1 : 1; rumah = [sisi > 0 ? innerWidth - 34 - Math.random() * 22 : 34 + Math.random() * 22, innerHeight * (.24 + Math.random() * .56)]; terbang(); }
+      setTimeout(keliling, 4200 + Math.random() * 2600);
+    };
+    setTimeout(keliling, 9000);
+    // Yang disentuh kunang-kunangnya, bukan kartu di belakangnya.
+    addEventListener('click', e => { if (kena) { kena = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    addEventListener('pointerdown', e => {
+      kena = false; if (tujuan || document.querySelector('dialog[open]')) return;
+      kursor = [e.clientX, e.clientY]; bangun();
+      if (Math.hypot(x - kursor[0], y - kursor[1]) < 30) { kena = true; return kabur(); }
+      sentuh = performance.now(); setTimeout(terbang, 2650); terbang();
+    });
+    let gulir = scrollY;
+    addEventListener('scroll', () => { const d = scrollY - gulir; gulir = scrollY; vy -= Math.max(-60, Math.min(60, d)) * 7; vy = Math.max(-900, Math.min(900, vy)); terbang(); }, { passive: true });
+  }
+  addEventListener('resize', () => { rumah = [innerWidth - 44, innerHeight * .4]; terbang(); });
 }

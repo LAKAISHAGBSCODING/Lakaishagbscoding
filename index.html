@@ -26,18 +26,17 @@
   <nav aria-label="Utama">
     <a href="#proyek">Proyek</a>
     <a href="#ai">AI</a>
-    <a href="#keahlian">Keahlian</a>
     <a href="#tentang">Tentang</a>
   </nav>
   <div class="putar">
-    <button class="pilih-lagu" aria-expanded="false" aria-controls="daftar" aria-label="Pilih lagu"><img class="sampul" src="/gambar/sampul-kunang.svg" width="64" height="64" alt=""><span>Putar musik</span></button>
+    <button class="pilih-lagu" aria-expanded="false" aria-controls="daftar" aria-label="Pilih lagu"><img class="sampul" src="/gambar/sampul-terbang.svg" width="64" height="64" alt=""><span>Putar musik</span></button>
     <button class="saklar" aria-label="Putar musik"><b class="nada" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b></button>
     <div class="daftar" id="daftar" hidden></div>
   </div>
   <button class="tema" aria-label="Pakai tema gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button>
   <a class="tombol kecil" href="#kontak">Hubungi saya</a>
   <button class="tombol kecil buka-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#ai">AI</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><button class="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span>Tema gelap</span></button><a class="tombol" href="#kontak">Hubungi saya</a></nav>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#ai">AI</a><a href="#tentang">Tentang</a><button class="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span>Tema gelap</span></button><a class="tombol" href="#kontak">Hubungi saya</a></nav>
 </header>
 
 <main id="atas">
@@ -108,60 +107,6 @@
       <div class="pilih" role="group" aria-label="Bandingkan prompt"><button data-p="biasa" aria-pressed="false">Prompt biasa</button><button data-p="jelas" aria-pressed="true">Prompt saya</button></div>
       <dl><div><dt>Konteks</dt><dd><span class="jelas">Saya membuat aplikasi perapi file untuk Windows dengan Rust.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div><div><dt>Tujuan</dt><dd><span class="jelas">Tulis fungsi yang menghapus file pilihan pengguna.</span><span class="biasa" aria-hidden="true">Buatkan fungsi hapus file.</span></dd></div><div><dt>Batasan</dt><dd><span class="jelas">Cek ulang ukuran dan waktu ubah tepat sebelum menghapus. Jangan ikuti symlink.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div><div><dt>Cara cek</dt><dd><span class="jelas">Sertakan tes untuk file yang berubah setelah dipindai.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div></dl>
       <p class="akibat" aria-live="polite">AI tahu apa yang dibuat dan kapan hasilnya benar.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ahli" id="keahlian">
-  <h2>Keahlian</h2>
-  <div class="papan">
-    <div class="deret" role="tablist" aria-label="Bahasa dan framework">
-      <button role="tab" id="t-rust" aria-controls="k-rust" aria-selected="true"><b>Rust</b><span>Aplikasi desktop yang ringan</span></button>
-      <button role="tab" id="t-flutter" aria-controls="k-flutter" aria-selected="false"><b>Flutter</b><span>Aplikasi mobile dari satu kode</span></button>
-      <button role="tab" id="t-laravel" aria-controls="k-laravel" aria-selected="false"><b>Laravel</b><span>Web dengan akun dan database</span></button>
-      <button role="tab" id="t-javascript" aria-controls="k-javascript" aria-selected="false"><b>JavaScript</b><span>Web tanpa framework</span></button>
-    </div>
-    <div class="jendela-kode">
-      <figure class="kode" role="tabpanel" id="k-rust" aria-labelledby="t-rust"><figcaption><b>Setiap file diperiksa lagi tepat sebelum dihapus</b><a href="https://github.com/LAKAISHAGBSCODING/Rapiin/blob/main/src/scan.rs">scan.rs</a></figcaption><pre tabindex="0"><code><i class="k">let</i> m = std::fs::symlink_metadata(&amp;j.path)
-    .map_err(|_| <i class="s">&quot;</i><i class="s">File sudah tidak ada</i><i class="s">&quot;</i>.to_string())?;
-<i class="k">if</i> !m.is_file() {
-    <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">Bukan file biasa</i><i class="s">&quot;</i>.into());
-}
-<i class="k">if</i> m.len() != j.size || m.modified().ok() != j.mtime {
-    <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">File berubah sejak dipindai, pindai ulang dulu</i><i class="s">&quot;</i>.into());
-}
-<i class="k">let</i> real = std::fs::canonicalize(&amp;j.path)
-    .map_err(|_| <i class="s">&quot;</i><i class="s">Alamat asli file tidak terbaca</i><i class="s">&quot;</i>.to_string())?;</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#kerjain" data-buka-dari="kerjain"><img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy">Kerjain</a><a href="#rapiin" data-buka-dari="rapiin"><img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy">Rapiin</a></div></figure>
-      <figure class="kode" role="tabpanel" id="k-flutter" aria-labelledby="t-flutter" inert><figcaption><b>Menentukan kapan sebuah kata perlu diulang</b><a href="https://github.com/LAKAISHAGBSCODING/Hafalin/blob/main/lib/domain/status_rules.dart">status_rules.dart</a></figcaption><pre tabindex="0"><code><i class="c">/// Jarak ulas per level.</i>
-<i class="k">const</i> reviewIntervalDays = &lt;<i class="k">int</i>, <i class="k">int</i>&gt;{<i class="n">1</i>: <i class="n">1</i>, <i class="n">2</i>: <i class="n">3</i>, <i class="n">3</i>: <i class="n">7</i>, <i class="n">4</i>: <i class="n">14</i>, <i class="n">5</i>: <i class="n">30</i>};
-
-<i class="c">/// Kata sudah waktunya diulas kalau jadwalnya tidak setelah [now].</i>
-<i class="k">bool</i> isDue(WordProgress p, DateTime now) =&gt;
-    p.memorized &amp;&amp; p.nextReviewAt != <i class="k">null</i> &amp;&amp; !p.nextReviewAt!.isAfter(now);
-
-DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
-    addDays(startOfDay(now), reviewIntervalDays[level]!);</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#hafalin" data-buka-dari="hafalin"><img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy">Hafalin</a><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a></div></figure>
-      <figure class="kode" role="tabpanel" id="k-laravel" aria-labelledby="t-laravel" inert><figcaption><b>Mengantar pendaftar ke langkah yang tepat</b><a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN/blob/main/app/Http/Controllers/RegistrationController.php">RegistrationController.php</a></figcaption><pre tabindex="0"><code><i class="s">/** Langkah 2: unggah berkas. */</i>
-<i class="k">public</i> <i class="k">function</i> <i class="f">files</i>(Request $request)
-{
-    $registration = $request-&gt;user()-&gt;registration;
-
-    <i class="k">return</i> <i class="k">match</i> (<i class="k">true</i>) {
-        $registration === <i class="k">null</i> =&gt; to_route(<i class="s">&#x27;pendaftaran&#x27;</i>),
-        $registration-&gt;isSubmitted() =&gt; to_route(<i class="s">&#x27;status&#x27;</i>),
-        <i class="k">default</i> =&gt; view(<i class="s">&#x27;pendaftaran.berkas&#x27;</i>, [<i class="s">&#x27;user&#x27;</i> =&gt; $request-&gt;user()]),
-    };
-}</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a><a href="#barubelajar" data-buka-dari="barubelajar"><img src="gambar/ikon-barubelajar.svg" width="160" height="160" alt="" loading="lazy">Barubelajar.id</a><a href="#simag" data-buka-dari="simag"><img src="gambar/ikon-simag.svg" width="160" height="160" alt="" loading="lazy">SIMAG-BPN</a></div></figure>
-      <figure class="kode" role="tabpanel" id="k-javascript" aria-labelledby="t-javascript" inert><figcaption><b>Dasar logika fuzzy yang menilai solve</b><a href="https://github.com/LAKAISHAGBSCODING/CubingCoach/blob/main/src/fuzzy/membership.js">membership.js</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> trap(x, [a, b, c, d]) {
-  <i class="c">// Di luar rentang trapesium → 0</i>
-  <i class="k">if</i> (x &lt; a || x &gt; d) <i class="k">return</i> <i class="n">0</i>;
-  <i class="c">// Bagian datar (puncak) → 1</i>
-  <i class="k">if</i> (x &gt;= b &amp;&amp; x &lt;= c) <i class="k">return</i> <i class="n">1</i>;
-  <i class="c">// Bagian naik: a ≤ x &lt; b</i>
-  <i class="k">if</i> (x &lt; b) <i class="k">return</i> (x - a) / (b - a);
-  <i class="c">// Bagian turun: c &lt; x ≤ d</i>
-  <i class="k">return</i> (d - x) / (d - c);
-}</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#cubingcoach" data-buka-dari="cubingcoach"><img src="gambar/ikon-cubingcoach.svg" width="160" height="160" alt="" loading="lazy">CubingCoach</a></div></figure>
     </div>
   </div>
 </section>

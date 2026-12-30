@@ -1,10 +1,11 @@
-// Pemutar musik di menu. Lagu utamanya, Kunang-kunang, adalah musik orisinal yang disimpan di sini.
+// Pemutar musik di menu. Terbang Tinggi dan Kunang-kunang adalah musik orisinal yang disimpan di sini.
 // Lagu lain dan sampul albumnya berasal dari Spotify, diputar lewat pemutar resminya.
 import irama from './irama.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lagu = [
-  { nama: 'Kunang-kunang', oleh: 'Musik orisinal', file: '/musik/kunang-kunang.m4a', gambar: '/gambar/sampul-kunang.svg' },
+  { nama: 'Terbang Tinggi', oleh: 'Musik orisinal', file: '/musik/terbang-tinggi.m4a', irama: irama.terbang, gambar: '/gambar/sampul-terbang.svg' },
+  { nama: 'Kunang-kunang', oleh: 'Musik orisinal', file: '/musik/kunang-kunang.m4a', irama: irama.kunang, gambar: '/gambar/sampul-kunang.svg' },
   { nama: 'Backburner', oleh: 'NIKI', id: '7gqdZpe7MlTLA59viClLoY', sampul: 'ab67616d00001e02d3997a4c208ac08dafff374f' },
   { nama: 'Halu', oleh: 'Feby Putri', id: '5AIUYHW46a5J59k0N73LmV', sampul: 'ab67616d00001e026b6e3d9d38e4a092742b3f62' },
   { nama: 'Runtuh', oleh: 'Feby Putri, Fiersa Besari', id: '6Hii26x3qDErVitnGW8QtO', sampul: 'ab67616d00001e024788f7886c01b9b2ee95cbdd' },
@@ -31,18 +32,20 @@ const tampil = () => {
   baris.forEach((b, n) => b.setAttribute('aria-current', mulai && n === kini));
 };
 
-// Lagu sendiri: penuh, berulang, dan volumenya naik pelan di awal.
-const sendiri = new Audio(); sendiri.preload = 'none'; sendiri.loop = true; sendiri.src = lagu[0].file;
+// Lagu sendiri: diputar penuh, lalu bergantian terus. Volumenya naik pelan di awal.
+const sendiri = new Audio(); sendiri.preload = 'none'; sendiri.src = lagu[0].file;
 const KERAS = .7; let naik;
 const bunyikan = () => {
+  const f = new URL(lagu[kini].file, location).href; if (sendiri.src !== f) sendiri.src = f;
   clearInterval(naik); sendiri.volume = .05;
   naik = setInterval(() => { sendiri.volume = Math.min(KERAS, sendiri.volume + .05); if (sendiri.volume >= KERAS) clearInterval(naik); }, 60);
   return sendiri.play();
 };
 const pakaiSendiri = () => !!lagu[kini].file;
 sendiri.addEventListener('playing', () => { if (pakaiSendiri() && main) { bunyi = true; tampil(); } });
+sendiri.addEventListener('ended', () => { if (pakaiSendiri() && main) putar(lagu[kini + 1]?.file ? kini + 1 : 0); });
 // Dijeda dari luar halaman, misalnya tombol di headset.
-sendiri.addEventListener('pause', () => { if (pakaiSendiri() && main && !document.hidden) { main = bunyi = false; tampil(); } });
+sendiri.addEventListener('pause', () => { if (pakaiSendiri() && main && !sendiri.ended && sendiri.src === new URL(lagu[kini].file, location).href && !document.hidden) { main = bunyi = false; tampil(); } });
 
 // Spotify
 let kendali, siapkan;
@@ -114,7 +117,7 @@ if (!dimatikan()) {
   document.readyState === 'complete' ? siap() : addEventListener('load', siap);
 }
 
-// Batang mengikuti suara asli Kunang-kunang. Suara dari Spotify tidak bisa dibaca halaman ini, jadi untuk itu geraknya ditiru.
+// Batang mengikuti suara asli lagu sendiri. Suara dari Spotify tidak bisa dibaca halaman ini, jadi untuk itu geraknya ditiru.
 if (!tenang) {
   const tinggi = [.4, .75, .55, .9, .35];
   const gambar = w => {
@@ -122,7 +125,7 @@ if (!tenang) {
     const asli = bunyi && pakaiSendiri() ? Math.floor(sendiri.currentTime * 15) * 5 : -1;
     for (let i = 0; i < 5; i++) {
       let t = bunyi || !mulai ? .5 + .3 * Math.sin(w / (170 + i * 37) + i * 2) + .18 * Math.sin(w / (91 + i * 13) + i) : [.38, .62, .46, .72, .34][i];
-      if (asli >= 0) t = .14 + (+irama[asli + i] || 0) / 9 * .86;
+      if (asli >= 0) t = .14 + (+lagu[kini].irama[asli + i] || 0) / 9 * .86;
       t = Math.max(.12, Math.min(1, t)); tinggi[i] += (t - tinggi[i]) * (t > tinggi[i] ? .38 : .14);
       for (const b of batang) b[i].style.transform = `scaleY(${tinggi[i].toFixed(3)})`;
     }
