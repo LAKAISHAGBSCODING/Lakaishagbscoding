@@ -272,7 +272,7 @@ $('#salin').onclick = async e => {
     layar.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
     document.body.append(layar); layar.showModal(); history.pushState({ cerita: 1 }, '', url);
   };
-  $$('.buka-cerita, .petak.utama').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); buka(a.pathname); }));
+  $$('.buka-cerita, .petak.utama, .putar-cerita').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); buka(a.pathname); }));
   addEventListener('popstate', tutup);
   // Dipanggil dari dalam cerita (cerita.js).
   window.ceritaLain = url => { layar.firstChild.contentWindow.location.replace(url); history.replaceState({ cerita: 1 }, '', url); };

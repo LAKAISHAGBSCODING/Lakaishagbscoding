@@ -1,6 +1,6 @@
 // Cerita proyek dalam 10.000 titik. Bentuknya mengikuti guliran, digambar WebGL tanpa library. Bentuk tiap bagian ada di bentuk.js.
 import { N, acak, BENTUK } from './bentuk.js';
-const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tayang = document.body.classList.contains('tayang'), tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const kanvas = document.querySelector('canvas'), bagian = [...document.querySelectorAll('section')], gl = kanvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
 
 // Dibuka dari halaman utama: musik dan perpindahannya diurus halaman itu supaya lagunya tidak terputus. Dibuka langsung: diputar di sini.
@@ -40,21 +40,21 @@ void main(){
 const FS = `precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float a=v.a*smoothstep(.5,.36,d);if(a<.01)discard;gl_FragColor=vec4(v.rgb*a,a);}`;
 
 // Cadangan untuk browser tanpa WebGL: hitungan yang sama, digambar di kanvas biasa.
-const datar = data => {
-  const c = kanvas.getContext('2d'), S = Float32Array.from({ length: N }, acak), rona = data.map(d => Array.from({ length: N }, (_, i) => `rgb(${[3, 4, 5].map(k => Math.round(d[i * 7 + k] * 255)).join()})`)), h = v => Math.max(0, Math.min(1, v)), rata = v => v * v * (3 - 2 * v);
+const datar = () => {
+  const c = kanvas.getContext('2d'), S = Float32Array.from({ length: N }, acak), rona = d => d.rona ||= Array.from({ length: N }, (_, i) => `rgb(${[3, 4, 5].map(k => Math.round(d[i * 7 + k] * 255)).join()})`), h = v => Math.max(0, Math.min(1, v)), rata = v => v * v * (3 - 2 * v);
   const letak = (d, o, l, kubus, sudut) => {
     let x = d[o], y = d[o + 1], z = d[o + 2], n = 1;
     if (kubus) { const q = [x, y, z], k = [0, 1, 2].reduce((a, b) => Math.abs(q[b]) > Math.abs(q[a]) ? b : a), m = [0, 0, 0]; m[k] = Math.sign(q[k]); const a = Math.cos(.52), b = Math.sin(.52), e = Math.cos(sudut), f = Math.sin(sudut), r = v => [e * v[0] + f * v[2], b * f * v[0] + a * v[1] - b * e * v[2], -a * f * v[0] + b * v[1] + a * e * v[2]]; [x, y, z] = r(q); n = rata(h((r(m)[2] + .02) / .16)); }
     const p = 1 / (1 - z * .28); return [x * l[2] * p + l[0], y * l[3] * p + l[1], p, n];
   };
-  return (a, b, t, w, W, H, dpr, la, lb, ta, tb, putaran, ka, kb) => {
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); const A = data[a], B = data[b], g = tenang ? 0 : 1;
+  return (A, B, t, w, W, H, dpr, la, lb, ta, tb, putaran, ka, kb) => {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); const g = tenang ? 0 : 1;
     for (let i = 0; i < N; i++) {
       const s = S[i], e = rata(h(t * 1.55 - s * .55)), o = i * 7; if (!(e < 1 ? A[o + 6] : 0) && !(e ? B[o + 6] : 0)) continue;
       const p = letak(A, o, la, ka, putaran), q = letak(B, o, lb, kb, putaran), m = Math.sin(e * Math.PI), j = m * H * .055 + 1.1 * g, k = m * .16 * (s - .5);
       const alfa = (A[o + 6] + (B[o + 6] - A[o + 6]) * e) * (p[3] + (q[3] - p[3]) * e); if (alfa < .02) continue;
       const x = p[0] + (q[0] - p[0]) * e + Math.sin(s * 215 + w * .7) * j - (q[1] - p[1]) * k + W / 2, y = H / 2 - (p[1] + (q[1] - p[1]) * e + Math.cos(s * 301 + w * .6) * j + (q[0] - p[0]) * k), u = Math.max(1, ta * p[2] + (tb * q[2] - ta * p[2]) * (ta > 12 ? h(e * 9) : e)) * .84;
-      c.globalAlpha = alfa; c.fillStyle = rona[e < .5 ? a : b][i];
+      c.globalAlpha = alfa; c.fillStyle = rona(e < .5 ? A : B)[i];
       if (u > 8) { c.beginPath(); c.arc(x, y, u / 2, 0, 7); c.fill(); } else c.fillRect(x - u / 2, y - u / 2, u, u);
     }
   };
@@ -62,44 +62,77 @@ const datar = data => {
 
 {
   await Promise.race([document.fonts.load('800 100px Figtree', '0123456789.,abcdefghijklmnopqrstuvwxyz'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
-  const semua = bagian.map(b => BENTUK[b.dataset.b]()), data = semua.map(b => b.d);
-  let lukis, pr, U, A, peny, pasang;
-  if (!gl) lukis = datar(data);
+  // Bentuk dihitung saat dibutuhkan, yang berikutnya disiapkan lebih dulu di sela waktu kosong.
+  const simpan = [], ambil = i => simpan[i] ||= BENTUK[bagian[i].dataset.b](), siapkan = i => { if (bagian[i] && !simpan[i]) setTimeout(() => ambil(i), 120); };
+  let lukis, pr, U, A, pasang;
+  if (!gl) lukis = datar();
   else {
   pr = gl.createProgram();
   for (const [j, k] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(j); gl.shaderSource(s, k); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); }
   gl.linkProgram(pr); gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = n => gl.getUniformLocation(pr, n), at = n => { const a = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(a); return a; };
   U = Object.fromEntries(['la', 'lb', 'layar', 'kursor', 'pr', 't', 'w', 'dpr', 'ka', 'kb', 'ta', 'tb'].map(n => [n, u(n)])); A = { pa: at('pa'), pb: at('pb'), wa: at('wa'), wb: at('wb'), s: at('s') };
-  peny = data.map(d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; });
   const benih = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, benih); gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: N }, acak), gl.STATIC_DRAW); gl.vertexAttribPointer(A.s, 1, gl.FLOAT, false, 0, 0);
-  pasang = (b, p, w) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(w, 4, gl.FLOAT, false, 28, 12); };
+  pasang = (o, p, w) => { if (!o.buf) { o.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o.buf); gl.bufferData(gl.ARRAY_BUFFER, o.d, gl.STATIC_DRAW); } gl.bindBuffer(gl.ARRAY_BUFFER, o.buf); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(w, 4, gl.FLOAT, false, 28, 12); };
   }
 
-  let W, H, dpr, tata, titik, pusat;
+  let W, H, dpr, letak, k, pusat;
+  const titik = o => o.l === 'titik' || o.tetap ? o.u : o.u * k;
   const ukur = () => {
     W = innerWidth; H = kanvas.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); kanvas.width = Math.round(W * dpr); kanvas.height = Math.round(H * dpr); if (gl) gl.viewport(0, 0, kanvas.width, kanvas.height);
     // Layar lebar: bentuk di kanan. Layar tegak: bentuk di atas tulisan.
-    const tegak = W <= 820 || W <= H, x = tegak ? 0 : W * .235, y = tegak ? H * .17 : 0, r = tegak ? Math.min(W * .46, H * .29) : Math.min(W * .235, H * .43), l = tegak ? Math.min(W * .47, H * .4) : Math.min(W * .25, H * .62);
-    const letak = { titik: [x, y, 1, 1], layar: [0, 0, W * .54, H * .54], r: [x, y, r, r], l: [x, y, l, l] }, k = Math.max(.72, Math.min(1.25, r / 270));
-    tata = semua.map(b => letak[b.l]); titik = semua.map(b => b.l === 'titik' || b.tetap ? b.u : b.u * k);
+    const tegak = W <= H || W <= 820 && W <= H * 1.3, x = tegak ? 0 : W * .235, y = tegak ? H * (tayang ? .2 : .17) : tayang ? H * .045 : 0, r = tegak ? Math.min(W * .46, H * (tayang ? .235 : .29)) : Math.min(W * .235, H * (tayang ? .37 : .43)), l = tegak ? Math.min(W * .47, H * .4) : Math.min(W * .25, H * .62);
+    letak = { titik: [x, y, 1, 1], layar: [0, 0, W * .54, H * .54], r: [x, y, r, r], l: [x, y, l, l] }; k = Math.max(.72, Math.min(1.25, r / 270));
     pusat = bagian.map(b => b.offsetTop + b.offsetHeight / 2 - H / 2); pusat[0] = 0; pusat[pusat.length - 1] = document.documentElement.scrollHeight - H;
   };
   let halus = null, kx = 1e5, ky = 1e5, kuat = 0, tuju = 0;
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !tenang) { addEventListener('pointermove', e => { kx = e.clientX - W / 2; ky = H / 2 - e.clientY; tuju = 1; }, { passive: true }); document.documentElement.addEventListener('pointerleave', () => { tuju = 0; }); }
-  const gambar = w => {
-    requestAnimationFrame(gambar); if (document.hidden) return;
-    let i = 0; while (i < pusat.length - 2 && scrollY >= pusat[i + 1]) i++;
-    const f = i + Math.max(0, Math.min(1, (scrollY - pusat[i]) / (pusat[i + 1] - pusat[i])));
-    halus = halus === null || tenang ? f : halus + (f - halus) * .11; if (Math.abs(f - halus) < .0004) halus = f;
-    kuat += (tuju - kuat) * .08;
-    const a = Math.min(data.length - 2, Math.floor(halus)), t = Math.max(0, Math.min(1, (halus - a - .2) / .6)), b = a + 1;
-    if (lukis) return lukis(a, b, tenang ? Math.round(t) : t, tenang ? 0 : w / 1000, W, H, dpr, tata[a], tata[b], titik[a], titik[b], (tenang ? 0 : w / 1000) * .35 + halus * 1.2, semua[a].k, semua[b].k);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    pasang(peny[a], A.pa, A.wa); pasang(peny[b], A.pb, A.wb);
-    gl.uniform4fv(U.la, tata[a]); gl.uniform4fv(U.lb, tata[b]); gl.uniform1f(U.ta, titik[a]); gl.uniform1f(U.tb, titik[b]); gl.uniform1f(U.ka, semua[a].k || 0); gl.uniform1f(U.kb, semua[b].k || 0);
-    gl.uniform2f(U.layar, W, H); gl.uniform2f(U.kursor, kx, ky); gl.uniform3f(U.pr, tenang ? 0 : 1, kuat, halus * 1.2); gl.uniform1f(U.t, tenang ? Math.round(t) : t); gl.uniform1f(U.w, tenang ? 0 : w / 1000); gl.uniform1f(U.dpr, dpr);
+  // Satu bingkai: bentuk `a` berubah menjadi `b` sejauh `t`.
+  const bingkai = (a, b, t, w, sudut) => {
+    kuat += (tuju - kuat) * .08; if (tenang) { t = Math.round(t); w = 0; } w /= 1000;
+    if (lukis) return lukis(a.d, b.d, t, w, W, H, dpr, letak[a.l], letak[b.l], titik(a), titik(b), w * .35 + sudut, a.k, b.k);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); pasang(a, A.pa, A.wa); pasang(b, A.pb, A.wb);
+    gl.uniform4fv(U.la, letak[a.l]); gl.uniform4fv(U.lb, letak[b.l]); gl.uniform1f(U.ta, titik(a)); gl.uniform1f(U.tb, titik(b)); gl.uniform1f(U.ka, a.k || 0); gl.uniform1f(U.kb, b.k || 0);
+    gl.uniform2f(U.layar, W, H); gl.uniform2f(U.kursor, kx, ky); gl.uniform3f(U.pr, tenang ? 0 : 1, kuat, sudut); gl.uniform1f(U.t, t); gl.uniform1f(U.w, w); gl.uniform1f(U.dpr, dpr);
     gl.drawArrays(gl.POINTS, 0, N);
   };
-  ukur(); addEventListener('resize', ukur); addEventListener('load', ukur); requestAnimationFrame(gambar);
+  ukur(); addEventListener('resize', ukur); addEventListener('load', ukur);
+
+  if (!tayang) {
+    const gambar = w => {
+      requestAnimationFrame(gambar); if (document.hidden) return;
+      let i = 0; while (i < pusat.length - 2 && scrollY >= pusat[i + 1]) i++;
+      const f = i + Math.max(0, Math.min(1, (scrollY - pusat[i]) / (pusat[i + 1] - pusat[i])));
+      halus = halus === null || tenang ? f : halus + (f - halus) * .11; if (Math.abs(f - halus) < .0004) halus = f;
+      const a = Math.min(bagian.length - 2, Math.floor(halus)); siapkan(a + 2);
+      bingkai(ambil(a), ambil(a + 1), Math.max(0, Math.min(1, (halus - a - .2) / .6)), w, halus * 1.2);
+    };
+    requestAnimationFrame(gambar);
+  } else {
+    // Semua cerita berganti sendiri. Ketuk kanan atau kiri untuk maju dan mundur, pilih proyek dari dok, atau jeda.
+    const UBAH = 1500, dok = [...document.querySelectorAll('.dok button')], jeda = document.querySelector('.jeda'), n = bagian.length, milik = bagian.map(b => +b.dataset.p);
+    const lama = bagian.map(b => UBAH + 1900 + b.textContent.trim().split(/\s+/).length * 125);
+    let dari = 0, ke = 0, mau = 0, t = 1, jam = 0, lalu = 0, main = !tenang;
+    const isi = dok.map((_, p) => milik.reduce((j, m, i) => m === p ? j + lama[i] : j, 0));
+    const tampil = () => { bagian.forEach((b, i) => { b.classList.toggle('ada', i === ke); b.inert = i !== ke; }); dok.forEach((d, p) => d.setAttribute('aria-pressed', p === milik[ke])); };
+    const pindah = i => { mau = (i + n) % n; };
+    const atur = v => { main = v; jeda.classList.toggle('henti', !v); jeda.setAttribute('aria-label', v ? 'Jeda' : 'Putar'); };
+    const gambar = w => {
+      requestAnimationFrame(gambar); const d = Math.min(60, w - lalu); lalu = w; if (document.hidden) return;
+      if (t < 1) t = Math.min(1, t + d / (mau === ke ? UBAH : 320)); // dilompati: perubahan yang sedang jalan dipercepat dulu
+      if (t >= 1 && mau !== ke) { dari = ke; ke = mau; ambil(ke); t = 0; jam = 0; tampil(); siapkan((ke + 1) % n); }
+      if (main && mau === ke) { jam += d; if (jam >= lama[ke]) pindah(ke + 1); }
+      let sudah = Math.min(jam, lama[ke]); for (let i = ke - 1; i >= 0 && milik[i] === milik[ke]; i--) sudah += lama[i];
+      dok.forEach((e, p) => e.style.setProperty('--maju', p < milik[ke] ? 1 : p > milik[ke] ? 0 : (sudah / isi[p]).toFixed(4)));
+      bingkai(ambil(dari), ambil(ke), t, w, 0);
+    };
+    dok.forEach((d, p) => { d.onclick = () => { pindah(milik.indexOf(p)); atur(true); }; });
+    jeda.onclick = () => atur(!main);
+    document.querySelector('main').addEventListener('click', e => { if (!e.target.closest('a,button')) pindah(ke + (e.clientX < innerWidth * .3 ? -1 : 1)); });
+    let kunci = 0; addEventListener('wheel', e => { if (Math.abs(e.deltaY) + Math.abs(e.deltaX) < 14 || e.timeStamp < kunci) return; kunci = e.timeStamp + 750; pindah(ke + Math.sign(e.deltaY || e.deltaX)); }, { passive: true });
+    let sx = null, sy = 0; addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchend', e => { if (sx === null) return; const a = sx - e.changedTouches[0].clientX, b = sy - e.changedTouches[0].clientY, g = Math.abs(a) > Math.abs(b) ? a : b; sx = null; if (Math.abs(g) > 45) pindah(ke + Math.sign(g)); });
+    addEventListener('keydown', e => { if (['ArrowRight', 'ArrowDown'].includes(e.key)) pindah(ke + 1); else if (['ArrowLeft', 'ArrowUp'].includes(e.key)) pindah(ke - 1); else if (e.key === ' ' && !e.target.closest('a,button')) { e.preventDefault(); atur(!main); } });
+    atur(main); tampil(); siapkan(1); requestAnimationFrame(gambar);
+  }
 }
