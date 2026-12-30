@@ -78,6 +78,32 @@ const asal = {};
 }
 
 let bukaProyek;
+// Widget pembuka: centang tugas, balik kartu, dan timer fokus.
+{
+  const w = $$('.widget'), tugas = $$('.w-tugas button'), kata = $('.w-kata'), fokus = $('.w-fokus');
+  const belum = () => tugas.filter(b => b.getAttribute('aria-pressed') !== 'true').length;
+  tugas.forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#sisa').textContent = belum(); });
+  const kosa = [['jendela', 'das Fenster'], ['buku', 'das Buch'], ['meja', 'der Tisch']]; let n = 0;
+  kata.onclick = () => {
+    const balik = kata.classList.toggle('balik'); if (!balik) n = (n + 1) % kosa.length;
+    $('.arti', kata).textContent = kosa[n][+balik]; $('.petunjuk', kata).textContent = balik ? 'Ketuk untuk kata baru' : 'Apa bahasa Jermannya?';
+  };
+  const ket = $('span span', fokus); let sisa = 1500, jam = 0;
+  const tulis = () => { $('b', fokus).textContent = `${String(Math.floor(sisa / 60)).padStart(2, '0')}:${String(sisa % 60).padStart(2, '0')}`; fokus.style.setProperty('--sisa', 100 - sisa / 15); };
+  const berhenti = t => { clearInterval(jam); jam = 0; fokus.classList.remove('jalan'); ket.textContent = t; };
+  fokus.onclick = () => {
+    if (jam) return berhenti('Lanjutkan');
+    if (!sisa) sisa = 1500;
+    const akhir = Date.now() + sisa * 1000; fokus.classList.add('jalan'); ket.textContent = 'Sedang fokus'; tulis();
+    jam = setInterval(() => { sisa = Math.max(0, Math.round((akhir - Date.now()) / 1000)); tulis(); if (!sisa) berhenti('Selesai'); }, 250);
+  };
+  $('.w-ruang').onclick = e => { asal.rapiin = e.currentTarget; bukaProyek(e, e.currentTarget); };
+  if (!tenang && matchMedia('(hover:hover)').matches) $('.buka').addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    w.forEach((k, i) => { const d = 10 + i % 2 * 8; k.style.setProperty('--x', (-x * d).toFixed(1) + 'px'); k.style.setProperty('--y', (-y * d).toFixed(1) + 'px'); });
+  });
+}
+
 // Detail proyek: kartu yang diketuk tumbuh menjadi lembar, lalu kembali lagi. Alamatnya ikut berubah supaya tombol kembali jalan.
 {
   const kartu = id => $(`[data-buka="${id}"]`), sumber = id => asal[id] || kartu(id), lembar = id => $('#d-' + id), ada = id => id && kartu(id);
