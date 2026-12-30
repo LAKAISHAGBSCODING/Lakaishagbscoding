@@ -8,10 +8,11 @@ Developer dan mahasiswa Ilmu Komputer Universitas Lampung. Saya membuat aplikasi
 
 | Proyek | Tentang | Dibuat dengan |
 | --- | --- | --- |
+| [Cubing.id](https://cubing.id) | Platform lomba online dengan 10 ribu pengguna, web dan [aplikasi Android](https://github.com/LAKAISHAGBSCODING/cubingid-downloadapk) | Laravel, Flutter |
+| [Barubelajar.id](https://barubelajar.id) | Kelas singkat, kuis, dan sertifikat, proyek tim | Laravel |
 | [Kerjain](https://github.com/LAKAISHAGBSCODING/Kerjaiin) | Meja kerja harian untuk Windows: tugas, proyek, timer fokus, papan konten | Rust, egui |
 | [Hafalin](https://github.com/LAKAISHAGBSCODING/Hafalin) | Hafalan kosakata untuk bahasa apa pun, bisa offline | Flutter, Drift |
 | [Rapiin](https://github.com/LAKAISHAGBSCODING/Rapiin) | Memindai, mengelompokkan, dan membersihkan isi laptop dengan aman | Rust, egui |
-| [Cubing.id](https://github.com/LAKAISHAGBSCODING/cubingid-downloadapk) | Aplikasi Android untuk platform lomba online | Flutter |
 | [SIMAG-BPN](https://github.com/LAKAISHAGBSCODING/SIMAG-BPN) | Sistem informasi magang, proyek tim, versi awal | Laravel |
 | [CubingCoach](https://github.com/LAKAISHAGBSCODING/CubingCoach) | Penilaian performa dengan logika fuzzy, proyek tim | JavaScript, Vite |
 

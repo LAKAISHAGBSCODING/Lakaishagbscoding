@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" preserveAspectRatio="xMidYMid slice">
 <defs>
-<linearGradient id="a" x2="0" y2="1"><stop stop-color="#0a5ff0"/><stop offset=".55" stop-color="#0a6cff"/><stop offset="1" stop-color="#1c8dff"/></linearGradient>
-<linearGradient id="b" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7fe0ff"/><stop offset=".42" stop-color="#1a86ff"/><stop offset="1" stop-color="#0a6cff"/></linearGradient>
-<linearGradient id="c" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a5ff0"/><stop offset=".55" stop-color="#1478ff"/><stop offset="1" stop-color="#8fe6ff"/></linearGradient>
-<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3fb2ff"/><stop offset=".5" stop-color="#0f74ff"/><stop offset="1" stop-color="#0757e0"/></linearGradient>
-<linearGradient id="e" x1="0" y1="0" x2="1" y2=".4"><stop stop-color="#0757e0"/><stop offset=".5" stop-color="#1580ff"/><stop offset="1" stop-color="#5cc8ff"/></linearGradient>
+<linearGradient id="a" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs>
-<path fill="url(#a)" d="M0 0h1600v1100H0z"/>
-<path fill="url(#c)" d="M1600 0v560C1420 640 1290 520 1180 380 1080 250 1010 90 1040 0z"/>
-<path fill="url(#a)" d="M1600 150v480c-190 50-330-60-410-210-70-130-90-300-40-420 60 190 230 280 450 150z"/>
-<path fill="url(#b)" d="M0 330c190-30 330 70 410 230 90 180 210 330 420 540H0z"/>
-<path fill="url(#d)" d="M0 520c170-10 290 90 370 230 70 130 170 240 330 350H0z"/>
-<path fill="url(#e)" d="M1600 640c-230 20-370 130-520 260-90 80-190 150-320 200h840z"/>
-<path fill="url(#d)" d="M1600 830c-200 10-330 90-440 180-40 35-80 65-130 90h570z"/>
+<path fill="url(#b)" d="M1600 0v620C1420 640 1250 540 1140 400 1040 270 990 110 1020 0z"/>
+<path fill="url(#b)" d="M1600 0v380c-130 30-250-20-330-120C1210 180 1180 80 1190 0z"/>
+<path fill="url(#a)" d="M0 380c190-30 330 60 420 220 100 180 210 340 420 500H0z"/>
+<path fill="url(#a)" d="M0 640c150-10 260 70 340 190 70 110 160 200 290 270H0z"/>
+<path fill="url(#b)" d="M1600 760c-220 10-360 110-500 220-60 50-120 90-190 120h690z"/>
 </svg>

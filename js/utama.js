@@ -9,20 +9,29 @@ const asal = {};
   const p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
   let p = 0, v = 0, t = 0, miring = tenang ? 0 : 1, tujuMiring = miring, lalu = 0, jalan = false, tarik = null, depan = 0, geserTadi = false;
   const mod = n => ((n % N) + N) % N, jarak = i => { const d = mod(i - p); return d > N / 2 ? d - N : d; };
+  // Warna proyek baru menyebar dari ikonnya di dok.
+  const latar = $('.warna'), tema = $('meta[name=theme-color]');
+  const warnai = i => {
+    const w = kartu[i].dataset.warna, baru = buat('i'); baru.style.background = w; latar.append(baru); tema.content = w;
+    const bersih = () => { while (baru.previousSibling) baru.previousSibling.remove(); };
+    if (tenang) return bersih();
+    const a = latar.getBoundingClientRect(), d = dok[i].getBoundingClientRect(), di = `at ${d.left + d.width / 2 - a.left}px ${d.top + d.height / 2 - a.top}px`;
+    baru.animate({ clipPath: [`circle(0px ${di})`, `circle(${Math.hypot(a.width, a.height)}px ${di})`] }, { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(bersih, () => {});
+  };
   const gambar = () => {
-    const l = dek.offsetWidth, sempit = innerWidth < 760;
+    const l = dek.offsetWidth, sempit = innerWidth < 760, datar = `rotateX(${(miring * 16).toFixed(2)}deg) `;
     kartu.forEach((k, i) => {
       const d = jarak(i), a = Math.abs(d), m = Math.min(a, 1), s = Math.sign(d);
       // Lewat dari samping lalu masuk ke belakang, jadi tidak pernah saling tembus.
       const x = s * (m * (sempit ? .2 : .3) + Math.max(0, a - 1) * (sempit ? .07 : .13)) * l + Math.sin(m * Math.PI) * s * l * .2;
-      k.style.transform = `translate3d(${x.toFixed(1)}px,${(-m * 6 - Math.max(0, a - 1) * 8).toFixed(1)}px,${(-a * 230).toFixed(1)}px) rotateY(${(-s * m * 13).toFixed(2)}deg)`;
+      k.style.transform = `${datar}translate3d(${x.toFixed(1)}px,${(-m * 6 - Math.max(0, a - 1) * 8).toFixed(1)}px,${(-a * 230).toFixed(1)}px) rotateY(${(-s * m * 13).toFixed(2)}deg)`;
       k.style.opacity = Math.max(0, Math.min(1, (2.5 - a) * 2)).toFixed(3);
       k.style.zIndex = 100 - Math.round(a * 10);
       k.style.visibility = a > 2.5 ? 'hidden' : '';
     });
-    dek.style.transform = `rotateX(${(miring * 16).toFixed(2)}deg)`;
     const kini = mod(Math.round(p));
     if (kini !== depan || !dok[kini].hasAttribute('aria-pressed')) {
+      if (dok[kini].parentNode.querySelector('[aria-pressed]')) warnai(kini);
       depan = kini;
       dok.forEach((b, i) => b.setAttribute('aria-pressed', i === kini));
       kartu.forEach((k, i) => { k.tabIndex = i === kini ? 0 : -1; });
@@ -75,33 +84,35 @@ const asal = {};
   if (!tenang) { addEventListener('scroll', gulir, { passive: true }); gulir(); }
   addEventListener('resize', gambar);
   gambar();
+  // Berputar satu kali untuk memperkenalkan semua proyek, lalu diam. Berhenti begitu pengunjung menyentuhnya.
+  if (!tenang) {
+    let sisa = N, jam = setInterval(() => { if (document.hidden || scrollY > innerHeight * .8 || $('dialog[open]')) return; ke(Math.round(t) + 1); if (!--sisa) henti(); }, 3600);
+    const henti = () => clearInterval(jam);
+    ['pointerdown', 'pointerover', 'focusin', 'wheel'].forEach(n => [p0, $('.dok')].forEach(e => e.addEventListener(n, henti, { once: true, passive: true })));
+  }
 }
 
 let bukaProyek;
-// Widget pembuka: centang tugas, balik kartu, dan timer fokus.
+// Nama besar: huruf di dekat kursor menebal, memakai sumbu berat dari font variabel.
 {
-  const w = $$('.widget'), tugas = $$('.w-tugas button'), kata = $('.w-kata'), fokus = $('.w-fokus');
-  const belum = () => tugas.filter(b => b.getAttribute('aria-pressed') !== 'true').length;
-  tugas.forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); $('#sisa').textContent = belum(); });
-  const kosa = [['jendela', 'das Fenster'], ['buku', 'das Buch'], ['meja', 'der Tisch']]; let n = 0;
-  kata.onclick = () => {
-    const balik = kata.classList.toggle('balik'); if (!balik) n = (n + 1) % kosa.length;
-    $('.arti', kata).textContent = kosa[n][+balik]; $('.petunjuk', kata).textContent = balik ? 'Ketuk untuk kata baru' : 'Apa bahasa Jermannya?';
-  };
-  const ket = $('span span', fokus); let sisa = 1500, jam = 0;
-  const tulis = () => { $('b', fokus).textContent = `${String(Math.floor(sisa / 60)).padStart(2, '0')}:${String(sisa % 60).padStart(2, '0')}`; fokus.style.setProperty('--sisa', 100 - sisa / 15); };
-  const berhenti = t => { clearInterval(jam); jam = 0; fokus.classList.remove('jalan'); ket.textContent = t; };
-  fokus.onclick = () => {
-    if (jam) return berhenti('Lanjutkan');
-    if (!sisa) sisa = 1500;
-    const akhir = Date.now() + sisa * 1000; fokus.classList.add('jalan'); ket.textContent = 'Sedang fokus'; tulis();
-    jam = setInterval(() => { sisa = Math.max(0, Math.round((akhir - Date.now()) / 1000)); tulis(); if (!sisa) berhenti('Selesai'); }, 250);
-  };
-  $('.w-ruang').onclick = e => { asal.rapiin = e.currentTarget; bukaProyek(e, e.currentTarget); };
-  if (!tenang && matchMedia('(hover:hover)').matches) $('.buka').addEventListener('pointermove', e => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    w.forEach((k, i) => { const d = 10 + i % 2 * 8; k.style.setProperty('--x', (-x * d).toFixed(1) + 'px'); k.style.setProperty('--y', (-y * d).toFixed(1) + 'px'); });
-  });
+  const huruf = [], h1 = $('h1');
+  $$('span', h1).forEach(s => s.replaceChildren(...[...s.textContent].map(c => { const e = buat('i', '', c); e.style.setProperty('--n', huruf.length); huruf.push({ e, w: 800 }); return e; })));
+  if (!tenang && matchMedia('(hover:hover)').matches) {
+    let x = 0, y = 0, dalam = false, jalan = false;
+    const langkah = () => {
+      const kotak = huruf.map(({ e }) => e.getBoundingClientRect()); let gerak = false;
+      huruf.forEach((h, i) => {
+        const r = kotak[i], d = Math.hypot(x - r.left - r.width / 2, (y - r.top - r.height / 2) * .7);
+        const tuju = dalam ? 800 - 480 * Math.max(0, 1 - d / (r.height * 1.5)) : 800;
+        h.w += (tuju - h.w) * .16; if (Math.abs(tuju - h.w) > 1) gerak = true; else h.w = tuju;
+        h.e.style.fontWeight = Math.round(h.w);
+      });
+      if (gerak) requestAnimationFrame(langkah); else jalan = false;
+    };
+    const mulai = () => { if (!jalan) { jalan = true; requestAnimationFrame(langkah); } };
+    h1.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dalam = true; mulai(); });
+    h1.addEventListener('pointerleave', () => { dalam = false; mulai(); });
+  }
 }
 
 // Detail proyek: kartu yang diketuk tumbuh menjadi lembar, lalu kembali lagi. Alamatnya ikut berubah supaya tombol kembali jalan.
