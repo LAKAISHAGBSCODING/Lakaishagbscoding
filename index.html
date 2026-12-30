@@ -24,6 +24,7 @@
   <a class="nama" href="#atas">Lakaisha</a>
   <nav aria-label="Utama">
     <a href="#proyek">Proyek</a>
+    <a href="#ai">AI</a>
     <a href="#keahlian">Keahlian</a>
     <a href="#tentang">Tentang</a>
   </nav>
@@ -35,7 +36,7 @@
   <button class="tema" aria-label="Pakai tema gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button>
   <a class="tombol kecil" href="#kontak">Hubungi saya</a>
   <button class="tombol kecil buka-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><button class="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span>Tema gelap</span></button><a class="tombol" href="#kontak">Hubungi saya</a></nav>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#ai">AI</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><button class="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span>Tema gelap</span></button><a class="tombol" href="#kontak">Hubungi saya</a></nav>
 </header>
 
 <main id="atas">
@@ -91,6 +92,22 @@
   <div class="lain">
   <a href="#simag" data-buka="simag"><b>SIMAG-BPN</b><span>Sistem magang kantor ATR/BPN, proyek tim, versi awal</span><em>Laravel</em></a>
   <a href="#cubingcoach" data-buka="cubingcoach"><b>CubingCoach</b><span>Menilai solve rubik dengan logika fuzzy, proyek tim</span><em>JavaScript, Vite</em></a>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <h2>Skill utama</h2>
+  <div class="dalam">
+    <div class="pesan-ai">
+      <h3>Prompt terbaik menghasilkan kerja AI terbaik.</h3>
+      <p>Saya menulis konteks, tujuan, batasan, dan cara mengeceknya sebelum meminta apa pun.</p>
+      <ul class="model" aria-label="Model AI yang saya pakai"><li><span><img src="gambar/ai-claude.svg" width="24" height="24" alt=""></span>Claude</li><li><span><img src="gambar/ai-gemini.svg" width="24" height="24" alt=""></span>Gemini</li><li><span><img src="gambar/ai-gpt.svg" width="24" height="24" alt=""></span>GPT</li><li><span><img src="gambar/ai-deepseek.svg" width="24" height="24" alt=""></span>DeepSeek</li><li><span><img src="gambar/ai-grok.svg" width="24" height="24" alt=""></span>Grok</li><li><span><img src="gambar/ai-qwen.svg" width="24" height="24" alt=""></span>Qwen</li></ul>
+    </div>
+    <div class="prompt">
+      <div class="pilih" role="group" aria-label="Bandingkan prompt"><button data-p="biasa" aria-pressed="false">Prompt biasa</button><button data-p="jelas" aria-pressed="true">Prompt saya</button></div>
+      <dl><div><dt>Konteks</dt><dd><span class="jelas">Saya membuat aplikasi perapi file untuk Windows dengan Rust.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div><div><dt>Tujuan</dt><dd><span class="jelas">Tulis fungsi yang menghapus file pilihan pengguna.</span><span class="biasa" aria-hidden="true">Buatkan fungsi hapus file.</span></dd></div><div><dt>Batasan</dt><dd><span class="jelas">Cek ulang ukuran dan waktu ubah tepat sebelum menghapus. Jangan ikuti symlink.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div><div><dt>Cara cek</dt><dd><span class="jelas">Sertakan tes untuk file yang berubah setelah dipindai.</span><span class="biasa kosong" aria-hidden="true">Tidak disebut</span></dd></div></dl>
+      <p class="akibat" aria-live="polite">AI tahu apa yang dibuat dan kapan hasilnya benar.</p>
+    </div>
   </div>
 </section>
 

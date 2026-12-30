@@ -206,6 +206,18 @@ let bukaProyek;
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { buka(false); tombol.focus(); } });
 }
 
+// Skill utama: bandingkan prompt biasa dengan prompt yang lengkap.
+{
+  const kotak = $('.prompt'), tombol = $$('[data-p]', kotak);
+  tombol.forEach(b => b.onclick = () => {
+    const polos = b.dataset.p === 'biasa';
+    kotak.classList.toggle('polos', polos);
+    tombol.forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.jelas', kotak).forEach(x => x.setAttribute('aria-hidden', polos)); $$('.biasa', kotak).forEach(x => x.setAttribute('aria-hidden', !polos));
+    $('.akibat', kotak).textContent = polos ? 'AI harus menebak sisanya, hasilnya untung-untungan.' : 'AI tahu apa yang dibuat dan kapan hasilnya benar.';
+  });
+}
+
 // Keahlian: ganti bahasa, cuplikan kodenya ikut.
 {
   const papan = $('.papan'), tab = $$('[role=tab]', papan);
