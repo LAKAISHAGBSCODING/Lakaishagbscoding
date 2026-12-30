@@ -132,7 +132,7 @@ let bukaProyek;
 
 // Ganti halaman Kerjain.
 {
-  const gambar = $('#d-kerjain .layar'), tombol = $$('.pilih button');
+  const gambar = $('#d-kerjain .layar'), tombol = $$('#d-kerjain .pilih button');
   const alt = { 'kerjain-hari': gambar.alt, 'kerjain-papan': 'Papan konten di Kerjain, dari Ide sampai Tayang', 'kerjain-fokus': 'Timer fokus di Kerjain dengan rekap jam per bulan' };
   for (const b of tombol) b.onclick = async () => {
     tombol.forEach(x => x.setAttribute('aria-pressed', x === b));
