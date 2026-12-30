@@ -33,19 +33,22 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-t
 .bar.sempit>nav:not(.menu)>a,.bar.sempit>.putar,.bar.sempit>.tema,.bar.sempit>.tombol{opacity:0;scale:.8;filter:blur(6px);visibility:hidden;transition:opacity .28s,scale .28s,filter .28s,visibility 0s .28s}
 /* Saat jadi pil, namanya berganti wajah yang ngambek: menatap, cemberut, buang muka, mengintip, lalu buang muka lagi. */
 .bar.ngambek .nama{opacity:0;scale:.6;filter:blur(5px)}
-.bar.ngambek{animation:hmph 3.3s both}
+.bar.ngambek{animation:hmph 3.6s both}
 .wajah{position:absolute;left:50%;top:50%;width:88px;translate:-50% -50%;overflow:visible;pointer-events:none;opacity:0;scale:.5;filter:blur(5px);transition:opacity .25s,scale .5s var(--per),filter .25s}
 .ngambek .wajah{opacity:1;scale:1;filter:blur(0)}
+.ngambek.pamit .wajah{opacity:0;scale:.5;filter:blur(5px)}.bar.ngambek.pamit .nama{opacity:1;scale:1;filter:blur(0)}
 .wajah *{transform-box:fill-box;transform-origin:50% 50%}
 .mata ellipse{fill:var(--tinta)}.mata circle{fill:var(--kertas)}.pipi{fill:#ff7d9c;opacity:0}.alis,.mulut{fill:none;stroke:var(--tinta);stroke-width:3.4;stroke-linecap:round}.alis{opacity:0}
-.ngambek .toleh{animation:toleh 3.3s both}.ngambek .lirik{animation:lirik 3.3s both}.ngambek .mata{animation:kedip 3.3s both}.ngambek .alis{animation:alis 3.3s both}.ngambek .pipi{animation:pipi 3.3s both}.ngambek .mulut{animation:mulut 3.3s both}
-@keyframes hmph{0%,20%{transform:none}25%{transform:scale(1.07,.93)}30%{transform:translateX(-7px) rotate(-2.5deg)}34%{transform:translateX(5px) rotate(1.5deg)}39%,100%{transform:none}}
-@keyframes toleh{0%,26%{transform:none}35%,58%{transform:translateX(-12px) rotate(-5deg)}65%,70%{transform:translateX(-3px)}78%,90%{transform:translateX(12px) rotate(5deg)}100%{transform:none}}
-@keyframes lirik{0%,26%{transform:none}35%,54%{transform:translateX(-5px)}62%,71%{transform:translateX(3px)}79%,90%{transform:translateX(5px)}100%{transform:none}}
-@keyframes kedip{0%{transform:scaleY(.18)}6%,11%{transform:none}13.5%{transform:scaleY(.18)}16%,20%{transform:none}25%,44%{transform:scaleY(.82)}46.5%{transform:scaleY(.18)}49%,72%{transform:scaleY(.82)}76%,93%{transform:scaleY(.22)}100%{transform:scaleY(.22)}}
-@keyframes alis{0%,19%{opacity:0;transform:translateY(-6px)}25%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-4px)}}
-@keyframes pipi{0%,22%{opacity:0;transform:scale(.6)}32%,90%{opacity:.75;transform:none}100%{opacity:0;transform:none}}
-@keyframes mulut{0%,19%{transform:scale(.45,.2)}26%{transform:scale(1.15)}31%,48%{transform:none}51%{transform:scale(.7,1.1)}54%,90%{transform:none}100%{transform:scale(.45,.2)}}
+.ngambek .toleh{animation:toleh 3.6s both}.ngambek .lirik{animation:lirik 3.6s both}.ngambek .mata{animation:kedip 3.6s both}.ngambek .alis{animation:alis 3.6s both}.ngambek .pipi{animation:pipi 3.6s both}.ngambek .mulut{animation:mulut 3.6s both}
+.riang{fill:none;stroke:var(--tinta);stroke-width:3.6;stroke-linecap:round;opacity:0}.ngambek .riang{animation:riang 3.6s both}
+@keyframes riang{0%,72%{opacity:0;transform:scaleY(.2)}78%,100%{opacity:1;transform:none}}
+@keyframes hmph{0%,18%{transform:none}22%{transform:scale(1.07,.93)}26%{transform:translateX(-7px) rotate(-2.5deg)}30%{transform:translateX(5px) rotate(1.5deg)}35%,72%{transform:none}77%{transform:scale(1.06,.94)}83%{transform:translateY(-3px)}89%,100%{transform:none}}
+@keyframes toleh{0%,23%{transform:none}30%,46%{transform:translateX(-12px) rotate(-5deg)}51%,55%{transform:translateX(-4px)}60%,69%{transform:translateX(12px) rotate(5deg)}77%,100%{transform:translateX(-5px)}}
+@keyframes lirik{0%,23%{transform:none}30%,42%{transform:translateX(-5px)}47%,55%{transform:translateX(-1px)}61%,69%{transform:translateX(5px)}77%,100%{transform:none}}
+@keyframes kedip{0%{transform:scaleY(.18)}6%,10%{transform:none}12%{transform:scaleY(.18)}14.5%,18%{transform:none}22%,38%{transform:scaleY(.82)}40.5%{transform:scaleY(.18)}43%,56%{transform:scaleY(.82)}59%,72%{opacity:1;transform:scaleY(.22)}75%,100%{opacity:0;transform:scaleY(.22)}}
+@keyframes alis{0%,17%{opacity:0;transform:translateY(-6px)}22%,68%{opacity:1;transform:none}75%,100%{opacity:0;transform:translateY(-6px)}}
+@keyframes pipi{0%,20%{opacity:0;transform:scale(.6)}29%,100%{opacity:.75;transform:none}}
+@keyframes mulut{0%,17%{transform:scale(.45,.2)}23%{transform:scale(1.15)}28%,69%{transform:none}77%,100%{transform:scale(1.1,-1.1)}}
 @keyframes pil{from{opacity:0;scale:.4}}
 @keyframes lebar{from{left:var(--tepi);right:var(--tepi)}}
 @keyframes kekiri{from{left:var(--geser)}}
@@ -54,6 +57,20 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-t
 .bar .nama{font-weight:700!important;font-size:19px!important;letter-spacing:-.02em}
 .bar nav:not(.menu){display:flex;margin:0 4px 0 10px}.bar nav:not(.menu) a{padding:10px 14px;border-radius:20px}.bar nav a:not(.tombol):hover{background:var(--arsir)}
 .buka-menu,.menu{display:none}
+
+/* Kunang-kunang yang menemani kursor. Geraknya dihitung di teman.js, kepak dan ayunannya di sini. */
+.teman{position:fixed;z-index:11;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;will-change:transform;transition:opacity .35s}.teman.pergi{opacity:0}
+.teman svg{display:block;overflow:visible;width:100%}.teman svg *{transform-box:fill-box;transform-origin:50% 50%}
+.terbang{animation:ayun 1.9s ease-in-out infinite alternate}@keyframes ayun{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
+.teman .sayap{fill:#bfe1ff;stroke:#5fa8f0;stroke-width:1.4;animation:kepak .16s ease-in-out infinite alternate}.teman .kiri{transform-origin:100% 90%}.teman .kanan{transform-origin:0 90%;animation-name:kepak2}
+@keyframes kepak{from{transform:rotate(12deg)}to{transform:rotate(-26deg) scaleY(.82)}}@keyframes kepak2{from{transform:rotate(-12deg)}to{transform:rotate(26deg) scaleY(.82)}}
+.sungut{fill:none;stroke:#8a5a00;stroke-width:2;stroke-linecap:round}.ujung{fill:#ff9d2e}.badan{fill:#ffd43b;stroke:#eaa900;stroke-width:1.4}.perut{fill:#fff3b8}.rona{fill:#ff8f7a;opacity:.8}
+.cahaya{animation:denyut 1.3s ease-in-out infinite alternate}@keyframes denyut{from{opacity:.45;transform:scale(.86)}}
+.rupa{translate:var(--lx,0) var(--ly,0);transition:translate .18s ease-out}.melek ellipse{fill:#2a1c00}.melek circle{fill:#fff}.melek{animation:pejam 4.2s infinite}@keyframes pejam{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.merem,.senyum{fill:none;stroke:#2a1c00;stroke-width:2.2;stroke-linecap:round}.merem{opacity:0}.gembira .merem,.tidur .merem{opacity:1}.gembira .melek,.tidur .melek{opacity:0}.tidur .merem{transform:scaleY(-1)}
+.tidur .sayap{animation-duration:.5s}.tidur .terbang{animation-duration:3s}.gembira .sayap{animation-duration:.11s}
+.teman.lompat svg{animation:lompat .55s var(--per)}@keyframes lompat{40%{transform:translateY(-14px) rotate(180deg) scale(1.1)}100%{transform:rotate(360deg)}}
+.cinta{position:fixed;z-index:12;left:0;top:0;width:18px;margin:-9px 0 0 -9px;fill:#ff5d86;pointer-events:none}
 
 /* Pembuka */
 .buka{position:relative;color:#fff;background:var(--biru) url(gambar/latar-biru.svg) 50% 50%/cover;padding:clamp(124px,20vh,196px) clamp(20px,2.6vw,56px) 48px;overflow:clip}

@@ -232,15 +232,16 @@ let bukaProyek;
 {
   const bar = $('.bar'); let jam = [];
   const siap = () => !bar.getAnimations({ subtree: true }).some(a => a.animationName === 'kekiri' || a.animationName === 'susul');
+  const kabari = v => dispatchEvent(new CustomEvent('pil', { detail: v })); // didengar kunang-kunang di teman.js
   const nanti = (ms, f) => jam.push(setTimeout(f, ms));
   $('.nama', bar).addEventListener('click', () => {
     if (tenang || !siap()) return;
     jam.forEach(clearTimeout); jam = [];
-    if (bar.classList.contains('sempit')) return bar.classList.remove('sempit', 'ngambek');
-    bar.classList.add('sempit');
+    if (bar.classList.contains('sempit')) { bar.classList.remove('sempit', 'ngambek', 'pamit'); return kabari(false); }
+    bar.classList.add('sempit'); kabari(true);
     nanti(480, () => bar.classList.add('ngambek'));
-    nanti(3720, () => bar.classList.remove('ngambek'));
-    nanti(4150, () => bar.classList.remove('sempit'));
+    nanti(4080, () => bar.classList.add('pamit'));
+    nanti(4450, () => { bar.classList.remove('sempit', 'ngambek', 'pamit'); kabari(false); });
   });
 }
 
