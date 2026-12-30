@@ -46,9 +46,7 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
   const ke = (dx, dy) => () => { tujuan = pil(dx, dy); terbang(); };
   const senang = v => () => kelas('gembira', v);
 
-  // Halaman baru dibuka: keluar dari balik pil nama, menyapa, lalu menuju kursor.
   teman.hidden = false; kelas('pergi', true); gambar();
-  naskah([[420, () => { kelas('pergi', false); ke(98, -2)(); }], [800, () => { senang(true)(); lompat(); }], [1500, () => { senang(false)(); pulang(); }]]);
 
   // Setelah bar terbuka, lalu tiap 30 detik: mencolek nama dua kali dan mengajak mengekliknya.
   const nama = bar.querySelector('.nama'), balon = teman.querySelector('.balon'); balon.textContent = berkursor ? 'Klik ini' : 'Ketuk ini';
@@ -65,7 +63,19 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
     jadwal(30000); balon.textContent = (berkursor ? 'Klik ' : 'Ketuk ') + (sudah ? 'lagi' : 'ini');
     naskah([[0, dekati(28)], [750, () => kelas('ajak', true)], [1000, colek], [1850, colek], [3250, () => kelas('ajak', false)], [3500, () => { pandang = null; pulang(); }]]);
   };
-  jadwal(4200);
+
+  const kartu = document.documentElement.classList.contains('menyapa') && document.querySelector('.kartu-nama');
+  if (kartu) {
+    // Kartu pembuka: hinggap di pojoknya dan menyapa. Begitu "Masuk" ditekan, ikut terbang bersama kartunya ke pil nama.
+    x = innerWidth + 40; y = innerHeight * .2;
+    const pojok = () => { const r = kartu.getBoundingClientRect(); return [Math.min(r.right - 10, innerWidth - 32), r.top - 4]; };
+    naskah([[850, () => { kelas('pergi', false); tujuan = pojok; pandang = () => { const [a, b] = pojok(); return [a - 200, b + 160]; }; terbang(); }], [1650, () => { senang(true)(); lompat(); balon.textContent = 'Halo!'; kelas('ajak', true); }], [3600, () => { senang(false)(); kelas('ajak', false); }], [4000, () => { pandang = null; pulang(); }]]);
+    addEventListener('masuk', () => { naskah([[0, () => { kelas('pergi', false); ke(98, -2)(); }], [850, () => { senang(true)(); lompat(); }], [1650, () => { senang(false)(); pulang(); }]]); jadwal(5200); }, { once: true });
+  } else {
+    // Halaman baru dibuka: keluar dari balik pil nama, menyapa, lalu menuju kursor.
+    naskah([[420, () => { kelas('pergi', false); ke(98, -2)(); }], [800, () => { senang(true)(); lompat(); }], [1500, () => { senang(false)(); pulang(); }]]);
+    jadwal(4200);
+  }
 
   // Pil diketuk: menyapa dari kanan, dicuekin, pindah ke kiri lewat bawah, dicuekin lagi, memberi hati, akhirnya baikan.
   addEventListener('pil', e => {

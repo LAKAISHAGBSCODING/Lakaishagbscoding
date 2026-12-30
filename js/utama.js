@@ -83,7 +83,7 @@ const asal = {};
     ['pointerdown', 'focusin', 'wheel'].forEach(n => e.addEventListener(n, () => { tunda = Date.now() + 9000; }, { passive: true }));
     e.addEventListener('pointerenter', v => { diAtas = v.pointerType === 'mouse'; }); e.addEventListener('pointerleave', () => { diAtas = false; });
   });
-  if (!tenang) setInterval(() => { if (!diAtas && !tarik && Date.now() > tunda && !document.hidden && scrollY < innerHeight && !$('dialog[open]')) ke(Math.round(t) + 1); }, 4200);
+  if (!tenang) setInterval(() => { if (!diAtas && !tarik && Date.now() > tunda && !document.hidden && !document.documentElement.classList.contains('menyapa') && scrollY < innerHeight && !$('dialog[open]')) ke(Math.round(t) + 1); }, 4200);
 }
 
 let bukaProyek;

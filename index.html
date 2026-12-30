@@ -12,12 +12,24 @@
 <meta property="og:image" content="https://lakaishagbscoding.vercel.app/gambar/sampul.jpg">
 <meta property="og:url" content="https://lakaishagbscoding.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch{}</script>
+<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch{}if(!location.hash)document.documentElement.classList.add('menyapa')</script>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/gaya.css">
 </head>
 <body>
+<div class="sapa" role="dialog" aria-modal="true" aria-label="Kartu nama Lakaisha" tabindex="-1">
+  <div class="kartu-nama">
+    <div class="data">
+      <p class="namaku">Lakaisha</p>
+      <dl><div><dt>Keahlian</dt><dd>Prompt engineering</dd></div><div><dt>Kuliah</dt><dd>Ilmu Komputer, Universitas Lampung</dd></div><div><dt>Hobi</dt><dd>Main rubik dan ngedit video</dd></div></dl>
+      <button class="tombol">Masuk</button>
+      <small>Ada musiknya, bisa dimatikan di menu.</small>
+    </div>
+    <div class="potret"><img src="/gambar/faqih.webp" width="720" height="960" alt="Faqih Lakaisha Putra" fetchpriority="high"></div>
+  </div>
+</div>
+
 <a class="lewati" href="#proyek">Langsung ke proyek</a>
 
 <header class="bar">
@@ -281,6 +293,7 @@
 <path class="sungut" d="M26 23q-2-9-8-10M38 23q2-9 8-10"/><circle class="ujung" cx="17.5" cy="12.5" r="3"/><circle class="ujung" cx="46.5" cy="12.5" r="3"/>
 <path class="badan" d="M32 20c12 0 18 8 18 18 0 11-8 17-18 17s-18-6-18-17c0-10 6-18 18-18z"/><path class="perut" d="M17.5 46c3 6 8.5 9 14.5 9s11.5-3 14.5-9c-8 3.5-21 3.5-29 0z"/>
 <g class="rupa"><ellipse class="rona" cx="20.5" cy="41" rx="3.2" ry="2.2"/><ellipse class="rona" cx="43.5" cy="41" rx="3.2" ry="2.2"/><g class="melek"><ellipse cx="25.5" cy="35.5" rx="3.6" ry="4.6"/><ellipse cx="38.5" cy="35.5" rx="3.6" ry="4.6"/><circle cx="26.7" cy="33.7" r="1.4"/><circle cx="39.7" cy="33.7" r="1.4"/></g><path class="merem" d="M22 37q3.5-5 7 0M35 37q3.5-5 7 0"/><path class="senyum" d="M29 41.5q3 3.5 6 0"/><path class="cemberut" d="M28.5 44q3.5-4 7 0"/><ellipse class="kaget" cx="32" cy="43.5" rx="2" ry="2.6"/><path class="kesal" d="M20.5 28.5 28 31.5M43.5 28.5 36 31.5"/><path class="keringat" d="M50 22c2.5 3.5 3.5 5 3.5 6.5a3.5 3.5 0 0 1-7 0c0-1.5 1-3 3.5-6.5z"/></g></g></svg><b class="balon"></b></div>
+<script type="module" src="/js/sapa.js"></script>
 <script type="module" src="/js/utama.js"></script>
 <script type="module" src="/js/teman.js"></script>
 </body>
