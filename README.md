@@ -1,8 +1,10 @@
-<p align="center"><img src="gambar/sampul.jpg" width="100%" alt="Tampilan aplikasi Kerjain, Rapiin, dan Hafalin"></p>
+<p align="center"><a href="https://lakaishagbscoding.vercel.app"><img src="gambar/sampul.jpg" width="100%" alt="Tampilan aplikasi Kerjain, Rapiin, dan Hafalin"></a></p>
 
 # Faqih Lakaisha Putra
 
 Developer dan mahasiswa Ilmu Komputer Universitas Lampung. Saya membuat aplikasi desktop, mobile, dan web dari rancangan sampai rilis.
+
+**[Buka web portofolio](https://lakaishagbscoding.vercel.app)**
 
 | Proyek | Tentang | Dibuat dengan |
 | --- | --- | --- |
