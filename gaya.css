@@ -69,7 +69,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-t
 .namaku{align-self:flex-start;margin:0 0 20px -2px;font-size:62px;font-weight:700;letter-spacing:-.05em;line-height:1}
 .sapa dl{display:grid;gap:13px;margin:0 0 28px}.sapa dt{font-size:15px;line-height:1.3;color:var(--redup)}.sapa dd{font-size:18px;line-height:1.35;font-weight:600}
 .sapa .tombol{margin-top:auto;font-size:18px;min-height:56px;border-radius:28px}.sapa small{margin-top:12px;text-align:center;font-size:14px;color:var(--redup)}
-.potret{overflow:hidden;background:#20242c}.potret img{width:100%;height:100%;object-fit:cover;object-position:46% 100%}
+.potret{position:relative;min-height:min(476px,100svh - 48px);overflow:hidden;background:#20242c}.potret img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 100%}
 .sapa dl,.sapa .tombol,.sapa small,.potret{transition:opacity .3s,transform .35s var(--per)}
 .terbuka .sapa dl,.terbuka .sapa .tombol,.terbuka .sapa small,.terbuka .potret{opacity:0}
 .menyapa .bar{visibility:hidden}.menyapa .bar,.menyapa .bar::before,.menyapa .bar *{animation:none!important}
@@ -77,8 +77,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-t
 .muka{animation:timbul 1s cubic-bezier(.2,.8,.2,1) .28s backwards}@keyframes timbul{from{opacity:0;transform:translateY(56px)}}
 .dari-kartu .bar::before{animation:lebar 1.4s var(--pegas) .15s backwards}.dari-kartu .bar .nama{animation:kekiri 1.4s var(--pegas) .15s backwards}
 .dari-kartu .bar>nav:not(.menu)>a,.dari-kartu .putar,.dari-kartu .bar>.tema,.dari-kartu .bar>.tombol{animation-delay:calc(.15s + var(--t))}
-@media(max-width:640px){.sapa{padding:16px}.kartu-nama{grid-template-columns:1fr;max-width:380px;border-radius:38px}.potret{order:-1;height:clamp(150px,34svh,300px)}.potret img{object-position:50% 78%}.data{padding:22px 24px 18px}.namaku{font-size:48px;margin-bottom:14px}.sapa dl{gap:9px;margin-bottom:20px}.sapa dd{font-size:17px}}
-@media(max-height:520px) and (min-width:641px){.sapa{padding:12px}.kartu-nama{border-radius:34px}.data{padding:16px 24px 12px}.namaku{font-size:36px;margin-bottom:8px}.sapa dl{gap:4px;margin-bottom:12px}.sapa dt{font-size:14px}.sapa dd{font-size:16px}.sapa .tombol{min-height:46px}.sapa small{margin-top:6px}}
+@media(max-width:640px){.sapa{padding:16px}.kartu-nama{grid-template-columns:1fr;max-width:380px;border-radius:38px}.potret{order:-1;min-height:0;height:clamp(150px,34svh,300px)}.potret img{object-position:50% 78%}.data{padding:22px 24px 18px}.namaku{font-size:48px;margin-bottom:14px}.sapa dl{gap:9px;margin-bottom:20px}.sapa dd{font-size:17px}}
+@media(max-height:520px) and (min-width:641px){.sapa{padding:12px}.kartu-nama{border-radius:34px}.data{padding:16px 24px 12px}.namaku{font-size:36px;margin-bottom:8px}.sapa dl{gap:4px;margin-bottom:12px}.sapa dt{font-size:14px}.sapa dd{font-size:16px}.sapa .tombol{min-height:46px}.sapa small{margin-top:6px}.potret{min-height:0}}
 
 /* Kunang-kunang yang menemani kursor. Geraknya dihitung di teman.js, kepak dan ayunannya di sini. */
 .teman{position:fixed;z-index:11;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;will-change:transform;transition:opacity .35s}.teman.pergi{opacity:0}
