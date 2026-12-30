@@ -1,10 +1,10 @@
-// Pemutar musik di menu. Terbang Tinggi dan Kunang-kunang adalah musik orisinal yang disimpan di sini.
+// Pemutar musik di menu. Canon in D (aransemen baru) dan Kunang-kunang (orisinal) disimpan di sini.
 // Lagu lain dan sampul albumnya berasal dari Spotify, diputar lewat pemutar resminya.
 import irama from './irama.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lagu = [
-  { nama: 'Terbang Tinggi', oleh: 'Musik orisinal', file: '/musik/terbang-tinggi.m4a', irama: irama.terbang, gambar: '/gambar/sampul-terbang.svg' },
+  { nama: 'Canon in D', oleh: 'Pachelbel, aransemen baru', file: '/musik/canon-in-d.m4a', irama: irama.canon, gambar: '/gambar/sampul-canon.svg' },
   { nama: 'Kunang-kunang', oleh: 'Musik orisinal', file: '/musik/kunang-kunang.m4a', irama: irama.kunang, gambar: '/gambar/sampul-kunang.svg' },
   { nama: 'Backburner', oleh: 'NIKI', id: '7gqdZpe7MlTLA59viClLoY', sampul: 'ab67616d00001e02d3997a4c208ac08dafff374f' },
   { nama: 'Halu', oleh: 'Feby Putri', id: '5AIUYHW46a5J59k0N73LmV', sampul: 'ab67616d00001e026b6e3d9d38e4a092742b3f62' },

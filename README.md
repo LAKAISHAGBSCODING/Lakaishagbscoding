@@ -26,4 +26,4 @@
 <a href="https://www.instagram.com/faqihlakaisha_"><img src="gambar/ikon-instagram.svg" width="52" alt="Instagram"></a>
 </p>
 
-<p align="center"><sub>Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.<br>Terbang Tinggi dan Kunang-kunang adalah musik orisinal. Lagu lain dan sampul albumnya diputar lewat pemutar resmi Spotify.</sub></p>
+<p align="center"><sub>Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.<br>Kunang-kunang adalah musik orisinal. Canon in D karya Johann Pachelbel diaransemen ulang memakai rekaman <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano</a> (Alexander Holm, CC BY 3.0) dan <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 CE</a> (CC0). Lagu lain dan sampul albumnya diputar lewat pemutar resmi Spotify.</sub></p>

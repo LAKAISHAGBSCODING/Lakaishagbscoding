@@ -97,7 +97,7 @@ h1 .nada{width:.47em;height:.7em;margin-top:.105em;color:#8fdcff}
 .pilih-lagu{display:flex;align-items:center;gap:9px;flex:1;padding:0 6px 0 8px;font-weight:600;font-size:15px;text-align:left}.pilih-lagu span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .saklar{display:grid;place-items:center;width:48px;flex:none}.saklar .nada{width:24px;height:20px;color:var(--tautan)}
 .sampul{flex:none;width:28px;height:28px;border-radius:7px;background:#d7e2f1;object-fit:cover}
-.daftar{position:absolute;top:calc(100% + 16px);right:0;width:320px;padding:8px;border-radius:28px;background:var(--angkat);box-shadow:0 24px 60px #02235c52;transform-origin:80% 0;animation:buka .35s var(--per)}
+.daftar{position:absolute;max-height:calc(100dvh - 108px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;top:calc(100% + 16px);right:0;width:320px;padding:8px;border-radius:28px;background:var(--angkat);box-shadow:0 24px 60px #02235c52;transform-origin:80% 0;animation:buka .35s var(--per)}
 @keyframes buka{from{opacity:0;transform:scale(.86)}}
 .daftar button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border-radius:20px;background:none;text-align:left}.daftar button:hover{background:var(--arsir)}.daftar [aria-current=true]{background:var(--lembut)}
 .daftar .sampul{width:48px;height:48px;border-radius:10px}.daftar button>span{flex:1;min-width:0}.daftar b:not(.nada),.daftar small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.daftar small{display:block}.daftar b:not(.nada){display:block;font-size:16px;line-height:1.25}.daftar small{color:var(--redup);font-size:14px}
