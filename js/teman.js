@@ -47,7 +47,7 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
   teman.hidden = false; kelas('pergi', true); gambar();
   naskah([[420, () => { kelas('pergi', false); ke(98, -2)(); }], [800, () => { senang(true)(); lompat(); }], [1500, () => { senang(false)(); pulang(); }]]);
 
-  // Setelah bar terbuka, lalu tiap 65 detik: mencolek nama dua kali dan mengajak mengekliknya.
+  // Setelah bar terbuka, lalu tiap 30 detik: mencolek nama dua kali dan mengajak mengekliknya.
   const nama = bar.querySelector('.nama'), balon = teman.querySelector('.balon'); balon.textContent = berkursor ? 'Klik ini' : 'Ketuk ini';
   const bawahNama = d => () => { const r = nama.getBoundingClientRect(); return [r.left + r.width / 2, bar.getBoundingClientRect().bottom + d]; };
   const dekati = d => () => { tujuan = bawahNama(d); pandang = bawahNama(-30); terbang(); };
@@ -59,7 +59,7 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
   const jadwal = ms => { clearTimeout(ajakan); ajakan = setTimeout(ajak, ms); };
   const ajak = () => {
     if (document.hidden || tujuan || document.querySelector('dialog[open],.menu:not([hidden]),.daftar:not([hidden])')) return jadwal(4000);
-    jadwal(65000); balon.textContent = (berkursor ? 'Klik ' : 'Ketuk ') + (sudah ? 'lagi' : 'ini');
+    jadwal(30000); balon.textContent = (berkursor ? 'Klik ' : 'Ketuk ') + (sudah ? 'lagi' : 'ini');
     if (!berkursor) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
     naskah([[0, dekati(28)], [750, () => kelas('ajak', true)], [1000, colek], [1850, colek], [3250, () => kelas('ajak', false)], [3500, () => { pandang = null; pulang(); }]]);
   };
@@ -67,7 +67,7 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
 
   // Pil diketuk: menyapa dari kanan, dicuekin, pindah ke kiri lewat bawah, dicuekin lagi, memberi hati, akhirnya baikan.
   addEventListener('pil', e => {
-    sudah = true; jadwal(65000);
+    sudah = true; jadwal(30000);
     if (!e.detail) { naskah([]); return pulang(); }
     if (!berkursor && teman.classList.contains('pergi')) { x = innerWidth + 40; y = 130; vx = vy = 0; gambar(); kelas('pergi', false); }
     naskah([[150, ke(100, 2)], [1000, lompat], [2000, ke(0, 62)], [2260, ke(-100, 2)], [2900, cinta], [3120, cinta], [3250, () => { senang(true)(); lompat(); }], [4000, senang(false)]]);
