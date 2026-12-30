@@ -65,6 +65,8 @@ h1{font-size:clamp(40px,6.4vw,80px)}
 .pilih{display:inline-flex;background:#0c1b3317;border-radius:24px;padding:4px}
 .pilih button{background:none;min-height:44px;padding:0 18px;border-radius:22px;font-weight:600;font-size:16px;transition:background .25s}
 .pilih [aria-pressed=true]{background:#fff;box-shadow:0 2px 8px #0c1b3324}
+.lembar .teks:focus-visible,.lembar .isi:focus-visible{outline:0}
+.lembar .teks,.lembar .isi{scrollbar-width:thin;scrollbar-color:#c5d1e0 transparent}
 .lembar .teks{overflow-y:auto;overscroll-behavior:contain;padding:28px 32px}
 .lembar header{display:flex;align-items:center;gap:14px}.lembar h2{font-size:34px}
 .tutup{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:#eaf0f7;display:grid;place-items:center}.tutup:hover{background:#dbe5f0}.tutup svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
