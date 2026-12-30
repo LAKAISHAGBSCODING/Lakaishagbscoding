@@ -23,9 +23,41 @@ const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 }
 
+// Detail proyek: kartu yang diketuk tumbuh menjadi lembar, lalu kembali lagi. Alamatnya ikut berubah supaya tombol kembali jalan.
+{
+  const kartu = id => $(`[data-buka="${id}"]`), lembar = id => $('#d-' + id), ada = id => id && kartu(id);
+  let buka = null, antre = Promise.resolve();
+  const ganti = async (dari, ke, ubah) => {
+    if (tenang || !document.startViewTransition) return ubah();
+    if (dari) dari.style.viewTransitionName = 'lembar';
+    const t = document.startViewTransition(() => { if (dari) dari.style.viewTransitionName = ''; ubah(); if (ke) ke.style.viewTransitionName = 'lembar'; });
+    await t.finished.catch(() => {});
+    if (ke) ke.style.viewTransitionName = '';
+  };
+  const cocokkan = () => antre = antre.then(async () => {
+    const id = decodeURIComponent(location.hash.slice(1)), mau = ada(id) ? id : null;
+    if (mau === buka) return;
+    const lama = buka; buka = mau;
+    if (lama) await ganti(lembar(lama), kartu(lama), () => { lembar(lama).close(); kartu(lama).focus({ preventScroll: true }); });
+    if (mau) {
+      await Promise.all($$('img', lembar(mau)).map(i => { i.loading = 'eager'; return Promise.race([i.decode().catch(() => {}), new Promise(r => setTimeout(r, 350))]); }));
+      await ganti(kartu(mau), lembar(mau), () => lembar(mau).showModal());
+    }
+  });
+  let dariSini = false;
+  const tutup = () => { if (dariSini) { dariSini = false; history.back(); } else { history.replaceState(null, '', location.pathname); cocokkan(); } };
+  $$('[data-buka]').forEach(a => a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); dariSini = true; history.pushState(null, '', a.hash); cocokkan(); });
+  $$('.lembar').forEach(d => {
+    $('.tutup', d).onclick = tutup;
+    d.addEventListener('cancel', e => { e.preventDefault(); tutup(); });
+    d.addEventListener('click', e => { if (e.target === d) tutup(); });
+  });
+  addEventListener('popstate', cocokkan); cocokkan();
+}
+
 // Ganti halaman Kerjain.
 {
-  const gambar = $('#kerjain .layar'), tombol = $$('.pilih button');
+  const gambar = $('#d-kerjain .layar'), tombol = $$('.pilih button');
   const alt = { 'kerjain-hari': gambar.alt, 'kerjain-papan': 'Papan konten di Kerjain, dari Ide sampai Tayang', 'kerjain-fokus': 'Timer fokus di Kerjain dengan rekap jam per bulan' };
   for (const b of tombol) b.onclick = async () => {
     tombol.forEach(x => x.setAttribute('aria-pressed', x === b));

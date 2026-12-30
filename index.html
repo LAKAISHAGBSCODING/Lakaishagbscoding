@@ -41,133 +41,39 @@
   </div>
 </section>
 
-<div id="proyek">
-<article class="proyek" id="kerjain">
-  <header>
-    <img class="ikon" src="gambar/ikon-kerjain.webp" width="160" height="160" alt="">
-    <h2>Kerjain</h2>
-    <p class="inti">Meja kerja harian untuk Windows. Tugas, proyek, timer fokus, dan papan konten ada di satu jendela.</p>
-  </header>
-  <div class="peraga kuning">
-    <div class="pilih" role="group" aria-label="Halaman Kerjain">
-      <button aria-pressed="true" data-g="kerjain-hari">Hari ini</button><button aria-pressed="false" data-g="kerjain-papan">Papan konten</button><button aria-pressed="false" data-g="kerjain-fokus">Fokus</button>
-    </div>
-    <img class="layar" src="gambar/kerjain-hari.webp" srcset="gambar/kerjain-hari-kecil.webp 960w, gambar/kerjain-hari.webp 1920w" sizes="(max-width:700px) 92vw, 1040px" width="1920" height="1200" loading="lazy" alt="Halaman Hari ini di Kerjain, berisi tugas, konten, timer fokus, dan hitung mundur proyek">
+<section class="proyek" id="proyek">
+  <h2>Proyek</h2>
+  <div class="rak">
+    <a class="kartu kuning" href="#kerjain" data-buka="kerjain">
+      <span class="ket"><img class="ikon" src="gambar/ikon-kerjain.webp" width="160" height="160" alt=""><b>Kerjain</b><span>Tugas, proyek, fokus, dan konten di satu jendela</span><em>Rust</em></span>
+      <img class="cuplik" src="gambar/kerjain-hari-kecil.webp" width="960" height="600" loading="lazy" alt="">
+    </a>
+    <a class="kartu biru" href="#hafalin" data-buka="hafalin">
+      <span class="ket"><img class="ikon" src="gambar/ikon-hafalin.webp" width="160" height="160" alt=""><b>Hafalin</b><span>Hafalan kosakata untuk bahasa apa pun</span><em>Flutter</em></span>
+      <span class="hp"><img src="gambar/hafalin-pelajaran.webp" width="620" height="1377" loading="lazy" alt=""></span>
+    </a>
+    <a class="kartu hijau" href="#rapiin" data-buka="rapiin">
+      <span class="ket"><img class="ikon" src="gambar/ikon-rapiin.webp" width="160" height="160" alt=""><b>Rapiin</b><span>Merapikan isi laptop dengan aman</span><em>Rust</em></span>
+      <img class="cuplik" src="gambar/rapiin-file-kecil.webp" width="960" height="600" loading="lazy" alt="">
+    </a>
+    <a class="kartu langit" href="#cubingid" data-buka="cubingid">
+      <span class="ket"><img class="ikon" src="gambar/ikon-cubingid.webp" width="160" height="160" alt=""><b>Cubing.id</b><span>Platform lomba online, web dan Android</span><em>Laravel, Flutter</em></span>
+      <img class="cuplik" src="gambar/cubingid.webp" width="960" height="600" loading="lazy" alt="">
+    </a>
   </div>
-  <div class="kaki">
-    <div class="coba" id="coba-kerjain">
-      <label for="kalimat">Ketik tugas seperti sedang ngobrol</label>
-      <input id="kalimat" autocomplete="off" value="kirim laporan besok ! #kuliah">
-      <div class="contoh"><button>rekap poin tiap jumat #kerja</button><button>beli kado 14 februari</button><button>servis motor tiap bulan</button></div>
-      <div class="hasil" aria-live="polite"></div>
-      <small>Pembaca kalimatnya diambil langsung dari kode Kerjain.</small>
-    </div>
-    <div class="rinci">
-      <ul>
-        <li>Ditulis dengan Rust dan egui, tanpa mesin browser untuk tampilannya</li>
-        <li>Versi HP yang selalu sama isinya dengan laptop</li>
-        <li>Data dikunci AES-256-GCM sebelum disinkronkan</li>
-        <li>Gratis dan open source dengan lisensi MIT</li>
-      </ul>
-      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Kerjaiin">Lihat kode</a><a href="https://github.com/LAKAISHAGBSCODING/Kerjaiin/releases/latest/download/Kerjain.exe">Unduh untuk Windows</a></p>
-    </div>
+  <div class="lain">
+  <a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN"><b>SIMAG-BPN</b><span>Sistem magang kantor ATR/BPN, proyek tim, versi awal</span><em>Laravel</em></a>
+  <a href="https://github.com/LAKAISHAGBSCODING/CubingCoach"><b>CubingCoach</b><span>Menilai performa dengan logika fuzzy, proyek tim</span><em>JavaScript, Vite</em></a>
   </div>
-</article>
-
-<article class="proyek" id="hafalin">
-  <header>
-    <img class="ikon" src="gambar/ikon-hafalin.webp" width="160" height="160" alt="">
-    <h2>Hafalin</h2>
-    <p class="inti">Aplikasi hafalan kosakata untuk bahasa apa pun. Kata baru dianggap hafal kalau kamu bisa mengetiknya sendiri.</p>
-  </header>
-  <div class="peraga biru tiga">
-    <div class="hp"><img src="gambar/hafalin-obrolan.webp" width="620" height="1377" loading="lazy" alt="Contoh percakapan bahasa Jerman di Hafalin"></div>
-    <div class="hp"><img src="gambar/hafalin-pelajaran.webp" width="620" height="1377" loading="lazy" alt="Halaman pelajaran Jerman A1 dengan kemajuan 40 persen"></div>
-    <div class="hp"><img src="gambar/hafalin-statistik.webp" width="620" height="1377" loading="lazy" alt="Grafik jumlah kata yang sudah hafal"></div>
-  </div>
-  <div class="kaki">
-    <form class="coba" id="coba-hafalin">
-      <label for="jawab">Tulis dalam bahasa Jerman</label>
-      <output class="soal" for="jawab">jendela</output>
-      <input id="jawab" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="Ketik jawaban">
-      <div class="contoh"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button><button type="button" class="nyerah">Nyerah</button><button class="tombol kecil">Periksa</button></div>
-      <div class="hasil" aria-live="polite"></div>
-    </form>
-    <div class="rinci">
-      <ul>
-        <li>Satu kode Flutter untuk Android, Windows, dan web</li>
-        <li>Bisa dipakai offline dan tanpa login</li>
-        <li>Ulasan terjadwal, grammar, percakapan, dan latihan bicara</li>
-        <li>Riverpod untuk state dan Drift untuk database lokal</li>
-      </ul>
-      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Hafalin">Lihat kode</a></p>
-    </div>
-  </div>
-</article>
-
-<article class="proyek" id="rapiin">
-  <header>
-    <img class="ikon" src="gambar/ikon-rapiin.webp" width="160" height="160" alt="">
-    <h2>Rapiin</h2>
-    <p class="inti">Pengelola file untuk Windows yang memindai, mengelompokkan, dan membersihkan isi laptop dengan aman.</p>
-  </header>
-  <div class="peraga hijau">
-    <img class="layar" src="gambar/rapiin-file.webp" srcset="gambar/rapiin-file-kecil.webp 960w, gambar/rapiin-file.webp 1920w" sizes="(max-width:700px) 92vw, 1040px" width="1920" height="1200" loading="lazy" alt="Daftar semua file di Rapiin, diurutkan dari yang terbesar dan dikelompokkan per jenis">
-  </div>
-  <div class="kaki">
-    <div class="coba" id="coba-rapiin">
-      <div class="atas"><b>Isi folder Downloads</b><button class="tombol kecil">Rapikan</button></div>
-      <div class="meja" aria-hidden="true"></div>
-      <div class="hasil" aria-live="polite">20 file dengan jenis campur aduk.</div>
-    </div>
-    <div class="rinci">
-      <ul>
-        <li>File sistem terkunci, dan setiap file diperiksa ulang tepat sebelum dihapus</li>
-        <li>Menemukan file kembar dari isinya, walaupun namanya beda</li>
-        <li>Membaca isi HP langsung lewat USB</li>
-        <li>Semua pemrosesan terjadi di laptop, tanpa kirim data ke internet</li>
-      </ul>
-      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Rapiin">Lihat kode</a></p>
-    </div>
-  </div>
-</article>
-
-<article class="proyek" id="cubingid">
-  <header>
-    <img class="ikon" src="gambar/ikon-cubingid.webp" width="160" height="160" alt="">
-    <h2>Cubing.id</h2>
-    <p class="inti">Platform lomba rubik online. Saya mengelola webnya dan membuat aplikasi Android yang memakai server yang sama.</p>
-  </header>
-  <div class="peraga langit">
-    <img class="layar" src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt="Halaman Latihan di cubing.id, dengan pilihan cabang dan mode">
-  </div>
-  <div class="kaki satu">
-    <div class="rinci">
-      <ul>
-        <li>Web dengan Laravel, aplikasi Android dengan Flutter</li>
-        <li>Lomba harian dengan soal yang sama untuk semua peserta</li>
-        <li>Timer latihan yang jalan tanpa internet dan tanpa akun</li>
-      </ul>
-      <p class="tautan"><a href="https://cubing.id">Buka cubing.id</a><a href="https://github.com/LAKAISHAGBSCODING/cubingid-downloadapk">Unduh APK</a></p>
-    </div>
-  </div>
-</article>
-
-<section class="lain">
-  <h2>Proyek tim</h2>
-  <a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN"><b>SIMAG-BPN</b><span>Sistem informasi magang untuk kantor ATR/BPN: pendaftaran, absen, dan logbook. Masih versi awal.</span><em>Laravel</em></a>
-  <a href="https://github.com/LAKAISHAGBSCODING/CubingCoach"><b>CubingCoach</b><span>Menilai performa dari data sensor Bluetooth dengan logika fuzzy Mamdani, dihitung tanpa library.</span><em>JavaScript, Vite</em></a>
 </section>
-</div>
 
 <section class="ahli" id="keahlian">
-  <h2>Alat yang saya pakai, dan di mana saya memakainya</h2>
+  <h2>Keahlian</h2>
   <dl>
-    <div><dt>Rust</dt><dd>Aplikasi desktop Windows yang ringan <a href="#kerjain">Kerjain</a> <a href="#rapiin">Rapiin</a></dd></div>
-    <div><dt>Flutter</dt><dd>Aplikasi mobile lintas platform <a href="#hafalin">Hafalin</a> <a href="#cubingid">Cubing.id</a></dd></div>
-    <div><dt>Laravel</dt><dd>Web dengan akun, database, dan peran pengguna <a href="#cubingid">Cubing.id</a> <a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN">SIMAG-BPN</a></dd></div>
-    <div><dt>JavaScript</dt><dd>Antarmuka web tanpa framework, termasuk halaman ini <a href="https://github.com/LAKAISHAGBSCODING/CubingCoach">CubingCoach</a></dd></div>
-    <div><dt>Figma</dt><dd>Rancangan tampilan sebelum menulis kode</dd></div>
+    <div><dt>Rust</dt><dd>Aplikasi desktop: Kerjain, Rapiin</dd></div>
+    <div><dt>Flutter</dt><dd>Aplikasi mobile: Hafalin, Cubing.id</dd></div>
+    <div><dt>Laravel</dt><dd>Web dan database: Cubing.id, SIMAG-BPN</dd></div>
+    <div><dt>JavaScript</dt><dd>Antarmuka web: CubingCoach, halaman ini</dd></div>
   </dl>
 </section>
 
@@ -176,7 +82,6 @@
   <div>
     <h2>Saya mulai dari masalah yang saya alami sendiri.</h2>
     <p>File laptop berantakan, jadi saya membuat Rapiin. Kerjaan tersebar di banyak tempat, jadi saya membuat Kerjain. Belajar bahasa Jerman butuh cara menghafal yang jujur, jadi saya membuat Hafalin.</p>
-    <p>Karena saya juga pemakainya, saya cepat tahu bagian mana yang lambat, membingungkan, atau tidak perlu ada.</p>
     <ul>
       <li><b>Universitas Lampung</b><span>Mahasiswa Ilmu Komputer</span></li>
       <li><b>Balamcubes</b><span>Kreator konten, 400+ video pendek dari naskah sampai editing</span></li>
@@ -192,6 +97,90 @@
   <div class="aksi"><button class="tombol putih" id="salin">Salin email</button><a class="tombol bening" href="https://id.linkedin.com/in/faqih-lakaisha-putra-94b18a299">LinkedIn</a><a class="tombol bening" href="https://github.com/LAKAISHAGBSCODING">GitHub</a><a class="tombol bening" href="https://www.instagram.com/faqihlakaisha_">Instagram</a></div>
   <small>Tangkapan layar di halaman ini berasal dari aplikasi asli dengan data contoh.</small>
 </footer>
+<dialog class="lembar" id="d-kerjain" aria-labelledby="j-kerjain">
+  <div class="isi">
+    <div class="peraga kuning"><div class="pilih" role="group" aria-label="Halaman Kerjain">
+      <button aria-pressed="true" data-g="kerjain-hari">Hari ini</button><button aria-pressed="false" data-g="kerjain-papan">Papan konten</button><button aria-pressed="false" data-g="kerjain-fokus">Fokus</button>
+    </div><img class="layar" src="gambar/kerjain-hari.webp" srcset="gambar/kerjain-hari-kecil.webp 960w, gambar/kerjain-hari.webp 1920w" sizes="(max-width:700px) 92vw, 620px" width="1920" height="1200" loading="lazy" alt="Halaman Hari ini di Kerjain, berisi tugas, konten, timer fokus, dan hitung mundur proyek"></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-kerjain.webp" width="160" height="160" alt=""><h2 id="j-kerjain">Kerjain</h2><button class="tutup" aria-label="Tutup Kerjain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Meja kerja harian untuk Windows. Tugas, proyek, timer fokus, dan papan konten ada di satu jendela.</p>
+      <div class="coba" id="coba-kerjain">
+      <label for="kalimat">Coba pembaca kalimat asli dari Kerjain</label>
+      <input id="kalimat" autocomplete="off" value="kirim laporan besok ! #kuliah">
+      <div class="contoh"><button>rekap poin tiap jumat #kerja</button><button>beli kado 14 februari</button></div>
+      <div class="hasil" aria-live="polite"></div>
+    </div>
+      <ul>
+        <li>Ditulis dengan Rust dan egui, jadi ringan</li>
+        <li>Versi HP yang selalu sama isinya dengan laptop</li>
+        <li>Data dikunci AES-256-GCM sebelum disinkronkan</li>
+        <li>Gratis dan open source dengan lisensi MIT</li>
+      </ul>
+      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Kerjaiin">Lihat kode</a><a href="https://github.com/LAKAISHAGBSCODING/Kerjaiin/releases/latest/download/Kerjain.exe">Unduh untuk Windows</a></p>
+    </div>
+  </div>
+</dialog>
+<dialog class="lembar" id="d-hafalin" aria-labelledby="j-hafalin">
+  <div class="isi">
+    <div class="peraga biru dua"><div class="hp"><img src="gambar/hafalin-pelajaran.webp" width="620" height="1377" loading="lazy" alt="Halaman pelajaran Jerman A1 dengan kemajuan 40 persen"></div><div class="hp"><img src="gambar/hafalin-obrolan.webp" width="620" height="1377" loading="lazy" alt="Contoh percakapan bahasa Jerman di Hafalin"></div></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-hafalin.webp" width="160" height="160" alt=""><h2 id="j-hafalin">Hafalin</h2><button class="tutup" aria-label="Tutup Hafalin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Aplikasi hafalan kosakata untuk bahasa apa pun. Kata baru dianggap hafal kalau kamu bisa mengetiknya sendiri.</p>
+      <form class="coba" id="coba-hafalin">
+      <label for="jawab">Tulis dalam bahasa Jerman</label>
+      <output class="soal" for="jawab">jendela</output>
+      <input id="jawab" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de" placeholder="Ketik jawaban">
+      <div class="contoh"><button type="button">ä</button><button type="button">ö</button><button type="button">ü</button><button type="button">ß</button><button type="button" class="nyerah">Nyerah</button><button class="tombol kecil">Periksa</button></div>
+      <div class="hasil" aria-live="polite"></div>
+    </form>
+      <ul>
+        <li>Satu kode Flutter untuk Android, Windows, dan web</li>
+        <li>Bisa dipakai offline dan tanpa login</li>
+        <li>Ulasan terjadwal, grammar, percakapan, dan latihan bicara</li>
+        <li>Riverpod untuk state dan Drift untuk database lokal</li>
+      </ul>
+      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Hafalin">Lihat kode</a></p>
+    </div>
+  </div>
+</dialog>
+<dialog class="lembar" id="d-rapiin" aria-labelledby="j-rapiin">
+  <div class="isi">
+    <div class="peraga hijau"><img class="layar" src="gambar/rapiin-file.webp" srcset="gambar/rapiin-file-kecil.webp 960w, gambar/rapiin-file.webp 1920w" sizes="(max-width:700px) 92vw, 620px" width="1920" height="1200" loading="lazy" alt="Daftar semua file di Rapiin, diurutkan dari yang terbesar dan dikelompokkan per jenis"></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-rapiin.webp" width="160" height="160" alt=""><h2 id="j-rapiin">Rapiin</h2><button class="tutup" aria-label="Tutup Rapiin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Pengelola file untuk Windows yang memindai, mengelompokkan, dan membersihkan isi laptop dengan aman.</p>
+      <div class="coba" id="coba-rapiin">
+      <div class="atas"><b>Isi folder Downloads</b><button class="tombol kecil">Rapikan</button></div>
+      <div class="meja" aria-hidden="true"></div>
+      <div class="hasil" aria-live="polite">20 file dengan jenis campur aduk.</div>
+    </div>
+      <ul>
+        <li>File sistem terkunci, dan setiap file diperiksa ulang tepat sebelum dihapus</li>
+        <li>Menemukan file kembar dari isinya, walaupun namanya beda</li>
+        <li>Membaca isi HP langsung lewat USB</li>
+        <li>Semua pemrosesan terjadi di laptop, tanpa kirim data ke internet</li>
+      </ul>
+      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/Rapiin">Lihat kode</a></p>
+    </div>
+  </div>
+</dialog>
+<dialog class="lembar" id="d-cubingid" aria-labelledby="j-cubingid">
+  <div class="isi">
+    <div class="peraga langit"><img class="layar" src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt="Halaman Latihan di cubing.id, dengan pilihan cabang dan mode"></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-cubingid.webp" width="160" height="160" alt=""><h2 id="j-cubingid">Cubing.id</h2><button class="tutup" aria-label="Tutup Cubing.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Platform lomba rubik online. Saya mengelola webnya dan membuat aplikasi Android yang memakai server yang sama.</p>
+      
+      <ul>
+        <li>Web dengan Laravel, aplikasi Android dengan Flutter</li>
+        <li>Lomba harian dengan soal yang sama untuk semua peserta</li>
+        <li>Timer latihan yang jalan tanpa internet dan tanpa akun</li>
+      </ul>
+      <p class="tautan"><a href="https://cubing.id">Buka cubing.id</a><a href="https://github.com/LAKAISHAGBSCODING/cubingid-downloadapk">Unduh APK</a></p>
+    </div>
+  </div>
+</dialog>
 <script type="module" src="/js/utama.js"></script>
 </body>
 </html>
