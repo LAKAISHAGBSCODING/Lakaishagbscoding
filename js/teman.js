@@ -69,7 +69,11 @@ const taruh = (k, a, batas) => { const h = k + a; return h < 34 || h > batas - 3
     // Kartu pembuka: hinggap di pojoknya dan menyapa. Begitu "Masuk" ditekan, ikut terbang bersama kartunya ke pil nama.
     x = innerWidth + 40; y = innerHeight * .2;
     const pojok = () => { const r = kartu.getBoundingClientRect(); return [Math.min(r.right - 10, innerWidth - 32), r.top - 4]; };
-    naskah([[850, () => { kelas('pergi', false); tujuan = pojok; pandang = () => { const [a, b] = pojok(); return [a - 200, b + 160]; }; terbang(); }], [1650, () => { senang(true)(); lompat(); balon.textContent = 'Halo!'; kelas('ajak', true); }], [3600, () => { senang(false)(); kelas('ajak', false); }], [4000, () => { pandang = null; pulang(); }]]);
+    // Selama kamera menyusuri lorong proyek, ia terbang di depan sebagai penunjuk jalan.
+    const sapa = kartu.closest('.sapa');
+    if (!sapa.classList.contains('tiba')) { x = innerWidth / 2; y = innerHeight + 40; naskah([[250, () => { kelas('pergi', false); tujuan = () => { const w = performance.now() / 1000; return [innerWidth * (.5 + .1 * Math.sin(w * 1.5)), innerHeight * (.5 + .07 * Math.sin(w * 2.3))]; }; terbang(); }]]); }
+    const hinggap = () => naskah([[850, () => { kelas('pergi', false); tujuan = pojok; pandang = () => { const [a, b] = pojok(); return [a - 200, b + 160]; }; terbang(); }], [1650, () => { senang(true)(); lompat(); balon.textContent = 'Halo!'; kelas('ajak', true); }], [3600, () => { senang(false)(); kelas('ajak', false); }], [4000, () => { pandang = null; pulang(); }]]);
+    if (sapa.classList.contains('tiba')) hinggap(); else addEventListener('tiba', hinggap, { once: true });
     addEventListener('masuk', () => { naskah([[0, () => { kelas('pergi', false); ke(98, -2)(); }], [850, () => { senang(true)(); lompat(); }], [1650, () => { senang(false)(); pulang(); }]]); jadwal(5200); }, { once: true });
   } else {
     // Halaman baru dibuka: keluar dari balik pil nama, menyapa, lalu menuju kursor.

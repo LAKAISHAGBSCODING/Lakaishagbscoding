@@ -10,7 +10,7 @@
 
 <p align="center">
 <a href="https://lakaisha.my.id/#cubingid"><img src="gambar/profil/cubingid.svg" width="98.6%" alt="Cubing.id, platform lomba online dengan web dan aplikasi Android, 10 ribu pengguna. Laravel dan Flutter"></a>
-<a href="https://lakaisha.my.id/#barubelajar"><img src="gambar/profil/barubelajar.svg" width="49%" alt="Barubelajar.id, kelas singkat, kuis, dan sertifikat. Laravel, proyek tim"></a>
+<a href="https://lakaisha.my.id/#barubelajar"><img src="gambar/profil/barubelajar.svg" width="49%" alt="Barubelajar.id, kelas singkat, kuis, dan sertifikat, 500 pengguna. Laravel, proyek tim"></a>
 <a href="https://lakaisha.my.id/#kerjain"><img src="gambar/profil/kerjain.svg" width="49%" alt="Kerjain, meja kerja harian untuk Windows. Rust"></a>
 <a href="https://lakaisha.my.id/#hafalin"><img src="gambar/profil/hafalin.svg" width="49%" alt="Hafalin, hafalan kosakata untuk bahasa apa pun. Flutter"></a>
 <a href="https://lakaisha.my.id/#rapiin"><img src="gambar/profil/rapiin.svg" width="49%" alt="Rapiin, merapikan isi laptop dengan aman. Rust"></a>

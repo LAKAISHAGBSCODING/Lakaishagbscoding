@@ -1,4 +1,4 @@
-// Kartu pembuka. Setelah "Masuk", kartunya mengecil dan terbang ke atas menjadi pil nama, lalu bar melebar dari sana.
+// Kartu pembuka. Kamera menyusuri lorong proyek dulu, lalu kartunya muncul di ujung. Setelah "Masuk", kartunya mengecil dan terbang ke atas menjadi pil nama, lalu bar melebar dari sana.
 const akar = document.documentElement, sapa = document.querySelector('.sapa');
 if (akar.classList.contains('menyapa')) {
   const kartu = sapa.querySelector('.kartu-nama'), nama = sapa.querySelector('.namaku'), masuk = sapa.querySelector('.tombol'), bar = document.querySelector('.bar');
@@ -18,6 +18,36 @@ if (akar.classList.contains('menyapa')) {
     requestAnimationFrame(gerakkan);
   };
   if (hidup) { if (kursor) sapa.addEventListener('pointermove', toleh, { passive: true }); requestAnimationFrame(gerakkan); }
+
+  // Lorong 3D. Tiap layar punya kedalaman sendiri; yang dilewati membesar, menepi, lalu hilang. Ketukan atau tombol apa pun melewatinya.
+  const lorong = sapa.querySelector('.lorong'), layar = [...lorong.children];
+  let terbang = true;
+  const tiba = () => { if (!sapa.classList.contains('tiba')) { sapa.classList.add('tiba'); dispatchEvent(new Event('tiba')); } };
+  const mendarat = () => { if (!terbang) return; terbang = false; tiba(); lorong.animate({ opacity: [1, 0] }, { duration: 350, fill: 'forwards' }).finished.then(() => lorong.remove(), () => {}); };
+  const LAMA = 5600, JARAK = .47, AWAL = 1.5, ujung = AWAL + (layar.length - 1) * JARAK;
+  const susuri = () => {
+    let mulai;
+    const tempat = layar.map((e, i) => { const s = i % 2 ? 1 : -1, naik = [-.7, .55, .75, -.5][i % 4]; return [s * (e.className ? .3 : .37), naik * .42, s * -24]; });
+    const maju = w => {
+      if (!terbang) return;
+      mulai ??= w; const u = Math.min(1, (w - mulai) / LAMA), kam = (u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * .55) * (ujung + .1);
+      layar.forEach((e, i) => {
+        const d = AWAL + i * JARAK - kam, [px, py, sudut] = tempat[i];
+        const o = Math.max(0, Math.min(1, (4.6 - d) / 1.6, (d - .24) / .3)) * Math.min(1, u * 9);
+        e.style.opacity = o.toFixed(3); if (!o) return;
+        const s = 1 / Math.max(d, .2); e.style.zIndex = 99 - i;
+        e.style.transform = `translate(${((px * s - x * .05) * innerWidth).toFixed(1)}px,${((py * s - y * .04) * innerHeight).toFixed(1)}px) scale(${s.toFixed(4)}) perspective(900px) rotateY(${(sudut * Math.min(1.3, s)).toFixed(2)}deg)`;
+      });
+      if (u > .7) tiba();
+      if (u < 1) requestAnimationFrame(maju); else { terbang = false; lorong.remove(); }
+    };
+    requestAnimationFrame(maju);
+  };
+  if (tenang) { terbang = false; lorong.remove(); tiba(); }
+  else {
+    sapa.addEventListener('pointerdown', mendarat, { once: true });
+    Promise.race([Promise.all([...lorong.querySelectorAll('img')].slice(0, 8).map(g => g.decode().catch(() => {}))), new Promise(r => setTimeout(r, 1500))]).then(susuri);
+  }
 
   const selesai = () => { akar.classList.remove('menyapa', 'terbuka'); luar.forEach(e => { e.inert = false; }); sapa.remove(); };
   const buka = async () => {
@@ -42,6 +72,6 @@ if (akar.classList.contains('menyapa')) {
     await Promise.race([a.finished, new Promise(r => setTimeout(r, 1300))]).catch(() => {});
     selesai();
   };
-  const tekan = e => { if (e.key === 'Enter' && !e.repeat && e.target !== masuk) buka(); };
+  const tekan = e => { if (terbang) return mendarat(); if (e.key === 'Enter' && !e.repeat && e.target !== masuk) buka(); };
   masuk.onclick = buka; addEventListener('keydown', tekan);
 }
