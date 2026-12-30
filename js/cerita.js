@@ -76,20 +76,46 @@ void main(){
  v=mix(wa,wb,e);v.a*=mix(a.w,b.w,e);}`;
 const FS = `precision mediump float;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float a=v.a*smoothstep(.5,.36,d);if(a<.01)discard;gl_FragColor=vec4(v.rgb*a,a);}`;
 
-if (gl) {
+// Cadangan untuk browser tanpa WebGL: hitungan yang sama, digambar di kanvas biasa.
+const datar = data => {
+  const c = kanvas.getContext('2d'), S = Float32Array.from({ length: N }, acak), rona = data.map(d => Array.from({ length: N }, (_, i) => `rgb(${[3, 4, 5].map(k => Math.round(d[i * 7 + k] * 255)).join()})`)), h = v => Math.max(0, Math.min(1, v)), rata = v => v * v * (3 - 2 * v);
+  const letak = (d, o, l, kubus, sudut) => {
+    let x = d[o], y = d[o + 1], z = d[o + 2], n = 1;
+    if (kubus) { const q = [x, y, z], k = [0, 1, 2].reduce((a, b) => Math.abs(q[b]) > Math.abs(q[a]) ? b : a), m = [0, 0, 0]; m[k] = Math.sign(q[k]); const a = Math.cos(.52), b = Math.sin(.52), e = Math.cos(sudut), f = Math.sin(sudut), r = v => [e * v[0] + f * v[2], b * f * v[0] + a * v[1] - b * e * v[2], -a * f * v[0] + b * v[1] + a * e * v[2]]; [x, y, z] = r(q); n = rata(h((r(m)[2] + .02) / .16)); }
+    const p = 1 / (1 - z * .28); return [x * l[2] * p + l[0], y * l[3] * p + l[1], p, n];
+  };
+  return (a, b, t, w, W, H, dpr, la, lb, ta, tb, putaran) => {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); const A = data[a], B = data[b], g = tenang ? 0 : 1;
+    for (let i = 0; i < N; i++) {
+      const s = S[i], e = rata(h(t * 1.55 - s * .55)), o = i * 7; if (!(e < 1 ? A[o + 6] : 0) && !(e ? B[o + 6] : 0)) continue;
+      const p = letak(A, o, la, a === 2, putaran), q = letak(B, o, lb, b === 2, putaran), m = Math.sin(e * Math.PI), j = m * H * .055 + 1.1 * g, k = m * .16 * (s - .5);
+      const alfa = (A[o + 6] + (B[o + 6] - A[o + 6]) * e) * (p[3] + (q[3] - p[3]) * e); if (alfa < .02) continue;
+      const x = p[0] + (q[0] - p[0]) * e + Math.sin(s * 215 + w * .7) * j - (q[1] - p[1]) * k + W / 2, y = H / 2 - (p[1] + (q[1] - p[1]) * e + Math.cos(s * 301 + w * .6) * j + (q[0] - p[0]) * k), u = Math.max(1, ta * p[2] + (tb * q[2] - ta * p[2]) * (ta > 12 ? h(e * 9) : e)) * .84;
+      c.globalAlpha = alfa; c.fillStyle = rona[e < .5 ? a : b][i];
+      if (u > 8) { c.beginPath(); c.arc(x, y, u / 2, 0, 7); c.fill(); } else c.fillRect(x - u / 2, y - u / 2, u, u);
+    }
+  };
+};
+
+{
   await Promise.race([document.fonts.load('800 100px Figtree', '0123456789.,'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
-  const data = susun(), pr = gl.createProgram();
+  const data = susun();
+  let lukis, pr, U, A, peny, pasang;
+  if (!gl) lukis = datar(data);
+  else {
+  pr = gl.createProgram();
   for (const [j, k] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(j); gl.shaderSource(s, k); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); }
   gl.linkProgram(pr); gl.useProgram(pr); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const u = n => gl.getUniformLocation(pr, n), at = n => { const a = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(a); return a; };
-  const U = Object.fromEntries(['la', 'lb', 'layar', 'kursor', 'pr', 't', 'w', 'dpr', 'ka', 'kb', 'ta', 'tb'].map(n => [n, u(n)])), A = { pa: at('pa'), pb: at('pb'), wa: at('wa'), wb: at('wb'), s: at('s') };
-  const peny = data.map(d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; });
+  U = Object.fromEntries(['la', 'lb', 'layar', 'kursor', 'pr', 't', 'w', 'dpr', 'ka', 'kb', 'ta', 'tb'].map(n => [n, u(n)])); A = { pa: at('pa'), pb: at('pb'), wa: at('wa'), wb: at('wb'), s: at('s') };
+  peny = data.map(d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b; });
   const benih = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, benih); gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from({ length: N }, acak), gl.STATIC_DRAW); gl.vertexAttribPointer(A.s, 1, gl.FLOAT, false, 0, 0);
-  const pasang = (b, p, w) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(w, 4, gl.FLOAT, false, 28, 12); };
+  pasang = (b, p, w) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(w, 4, gl.FLOAT, false, 28, 12); };
+  }
 
   let W, H, dpr, tata, titik, pusat;
   const ukur = () => {
-    W = innerWidth; H = kanvas.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); kanvas.width = Math.round(W * dpr); kanvas.height = Math.round(H * dpr); gl.viewport(0, 0, kanvas.width, kanvas.height);
+    W = innerWidth; H = kanvas.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); kanvas.width = Math.round(W * dpr); kanvas.height = Math.round(H * dpr); if (gl) gl.viewport(0, 0, kanvas.width, kanvas.height);
     // Layar lebar: bentuk di kanan. Layar tegak: bentuk di atas tulisan.
     const tegak = W <= 820 || W <= H, x = tegak ? 0 : W * .235, y = tegak ? H * .17 : 0, r = tegak ? Math.min(W * .46, H * .29) : Math.min(W * .235, H * .43), l = tegak ? Math.min(W * .47, H * .4) : Math.min(W * .25, H * .62);
     tata = [[x, y, 1, 1], [0, 0, W * .54, H * .54], [x, y, r * 1.02, r * 1.02], [x, y, l, l], [x, y, l, l], [x, y, r, r], [x, y, l, l]];
@@ -105,6 +131,7 @@ if (gl) {
     halus = halus === null || tenang ? f : halus + (f - halus) * .11; if (Math.abs(f - halus) < .0004) halus = f;
     kuat += (tuju - kuat) * .08;
     const a = Math.min(data.length - 2, Math.floor(halus)), t = Math.max(0, Math.min(1, (halus - a - .2) / .6)), b = a + 1;
+    if (lukis) return lukis(a, b, tenang ? Math.round(t) : t, tenang ? 0 : w / 1000, W, H, dpr, tata[a], tata[b], titik[a], titik[b], (tenang ? 0 : w / 1000) * .35 + halus * 1.2);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     pasang(peny[a], A.pa, A.wa); pasang(peny[b], A.pb, A.wb);
     gl.uniform4fv(U.la, tata[a]); gl.uniform4fv(U.lb, tata[b]); gl.uniform1f(U.ta, titik[a]); gl.uniform1f(U.tb, titik[b]); gl.uniform1f(U.ka, a === 2 ? 1 : 0); gl.uniform1f(U.kb, b === 2 ? 1 : 0);
