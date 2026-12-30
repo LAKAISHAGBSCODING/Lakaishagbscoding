@@ -6,18 +6,9 @@ const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Tumpukan proyek: `p` adalah posisi pecahan yang dikejar pegas menuju `t`. Yang terdekat dengan `p` ada di depan.
 const asal = {};
 {
-  const p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
+  const putar = $('.putar'), p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
   let p = 0, v = 0, t = 0, miring = tenang ? 0 : 1, tujuMiring = miring, lalu = 0, jalan = false, tarik = null, depan = 0, geserTadi = false;
   const mod = n => ((n % N) + N) % N, jarak = i => { const d = mod(i - p); return d > N / 2 ? d - N : d; };
-  // Warna proyek baru menyebar dari ikonnya di dok.
-  const latar = $('.warna'), tema = $('meta[name=theme-color]');
-  const warnai = i => {
-    const w = kartu[i].dataset.warna, baru = buat('i'); baru.style.background = w; latar.append(baru); tema.content = w;
-    const bersih = () => { while (baru.previousSibling) baru.previousSibling.remove(); };
-    if (tenang) return bersih();
-    const a = latar.getBoundingClientRect(), d = dok[i].getBoundingClientRect(), di = `at ${d.left + d.width / 2 - a.left}px ${d.top + d.height / 2 - a.top}px`;
-    baru.animate({ clipPath: [`circle(0px ${di})`, `circle(${Math.hypot(a.width, a.height)}px ${di})`] }, { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' }).finished.then(bersih, () => {});
-  };
   const gambar = () => {
     const l = dek.offsetWidth, sempit = innerWidth < 760, datar = `rotateX(${(miring * 16).toFixed(2)}deg) `;
     kartu.forEach((k, i) => {
@@ -31,11 +22,11 @@ const asal = {};
     });
     const kini = mod(Math.round(p));
     if (kini !== depan || !dok[kini].hasAttribute('aria-pressed')) {
-      if (dok[kini].parentNode.querySelector('[aria-pressed]')) warnai(kini);
       depan = kini;
       dok.forEach((b, i) => b.setAttribute('aria-pressed', i === kini));
       kartu.forEach((k, i) => { k.tabIndex = i === kini ? 0 : -1; });
       judul.firstElementChild.textContent = kartu[kini].dataset.nama; judul.lastElementChild.textContent = kartu[kini].dataset.ket;
+      $('img', putar).src = $('img', dok[kini]).src; $('span', putar).textContent = kartu[kini].dataset.nama;
       judul.classList.remove('ganti'); void judul.offsetWidth; judul.classList.add('ganti');
     }
   };
@@ -84,34 +75,26 @@ const asal = {};
   if (!tenang) { addEventListener('scroll', gulir, { passive: true }); gulir(); }
   addEventListener('resize', gambar);
   gambar();
-  // Berputar satu kali untuk memperkenalkan semua proyek, lalu diam. Berhenti begitu pengunjung menyentuhnya.
-  if (!tenang) {
-    let sisa = N, jam = setInterval(() => { if (document.hidden || scrollY > innerHeight * .8 || $('dialog[open]')) return; ke(Math.round(t) + 1); if (!--sisa) henti(); }, 3600);
-    const henti = () => clearInterval(jam);
-    ['pointerdown', 'pointerover', 'focusin', 'wheel'].forEach(n => [p0, $('.dok')].forEach(e => e.addEventListener(n, henti, { once: true, passive: true })));
-  }
+  // Pemutar di menu: proyek berganti seperti lagu, dan bisa dijeda.
+  let main = !tenang, tunda = 0, diAtas = false;
+  const atur = () => { document.body.classList.toggle('henti', !main); putar.setAttribute('aria-label', main ? 'Jeda pergantian proyek' : 'Putar pergantian proyek'); judul.setAttribute('aria-live', main ? 'off' : 'polite'); };
+  putar.onclick = () => { main = !main; atur(); if (main) { tunda = 0; ke(Math.round(t) + 1); } };
+  [p0, $('.dok')].forEach(e => {
+    ['pointerdown', 'focusin', 'wheel'].forEach(n => e.addEventListener(n, () => { tunda = Date.now() + 9000; }, { passive: true }));
+    e.addEventListener('pointerenter', v => { diAtas = v.pointerType === 'mouse'; }); e.addEventListener('pointerleave', () => { diAtas = false; });
+  });
+  setInterval(() => { if (main && !diAtas && !tarik && Date.now() > tunda && !document.hidden && scrollY < innerHeight && !$('dialog[open]')) ke(Math.round(t) + 1); }, 4200);
+  atur();
 }
 
 let bukaProyek;
-// Nama besar: huruf di dekat kursor menebal, memakai sumbu berat dari font variabel.
+// Nama besar: huruf di dekat kursor terangkat pelan.
 {
   const huruf = [], h1 = $('h1');
-  $$('span', h1).forEach(s => s.replaceChildren(...[...s.textContent].map(c => { const e = buat('i', '', c); e.style.setProperty('--n', huruf.length); huruf.push({ e, w: 800 }); return e; })));
+  $$('span', h1).forEach(s => s.replaceChildren(...[...s.textContent].map(c => { const e = buat('i', '', c); e.style.setProperty('--n', huruf.length); huruf.push(e); return e; })));
   if (!tenang && matchMedia('(hover:hover)').matches) {
-    let x = 0, y = 0, dalam = false, jalan = false;
-    const langkah = () => {
-      const kotak = huruf.map(({ e }) => e.getBoundingClientRect()); let gerak = false;
-      huruf.forEach((h, i) => {
-        const r = kotak[i], d = Math.hypot(x - r.left - r.width / 2, (y - r.top - r.height / 2) * .7);
-        const tuju = dalam ? 800 - 480 * Math.max(0, 1 - d / (r.height * 1.5)) : 800;
-        h.w += (tuju - h.w) * .16; if (Math.abs(tuju - h.w) > 1) gerak = true; else h.w = tuju;
-        h.e.style.fontWeight = Math.round(h.w);
-      });
-      if (gerak) requestAnimationFrame(langkah); else jalan = false;
-    };
-    const mulai = () => { if (!jalan) { jalan = true; requestAnimationFrame(langkah); } };
-    h1.addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dalam = true; mulai(); });
-    h1.addEventListener('pointerleave', () => { dalam = false; mulai(); });
+    h1.addEventListener('pointermove', e => huruf.forEach(k => { const d = Math.abs(e.clientX - h1.getBoundingClientRect().left - k.offsetLeft - k.offsetWidth / 2 + h1.offsetLeft) / h1.offsetHeight; k.style.translate = `0 ${(-.07 * Math.max(0, 1 - d)).toFixed(3)}em`; }));
+    h1.addEventListener('pointerleave', () => huruf.forEach(k => { k.style.translate = ''; }));
   }
 }
 
