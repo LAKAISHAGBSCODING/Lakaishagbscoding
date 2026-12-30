@@ -206,6 +206,19 @@ let bukaProyek;
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { buka(false); tombol.focus(); } });
 }
 
+// Keahlian: ganti bahasa, warna papan dan cuplikan kodenya ikut.
+{
+  const papan = $('.papan'), tab = $$('[role=tab]', papan);
+  const ke = b => { tab.forEach(x => { const v = x === b; x.setAttribute('aria-selected', v); x.tabIndex = v ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !v; }); papan.dataset.kini = b.id.slice(2); };
+  tab.forEach((b, i) => {
+    b.onclick = () => ke(b);
+    b.onkeydown = e => { const a = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!a) return; e.preventDefault(); const n = tab[(i + a + tab.length) % tab.length]; ke(n); n.focus(); };
+    b.tabIndex = i ? -1 : 0;
+  });
+}
+// Tautan proyek di Keahlian dan Tentang membuka lembar yang sama, tumbuh dari tempat yang diketuk.
+$$('[data-buka-dari]').forEach(a => a.onclick = e => { const el = a.classList.contains('petak') ? a : $('img', a); asal[a.dataset.bukaDari] = el; el === a || (el.tabIndex = -1); bukaProyek(e, a); });
+
 $('#salin').onclick = async e => {
   const b = e.currentTarget;
   try { await navigator.clipboard.writeText('faqihlakaishaputra36@gmail.com'); b.textContent = 'Tersalin'; } catch { b.textContent = 'Salin manual, ya'; }

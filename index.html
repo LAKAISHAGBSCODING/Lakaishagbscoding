@@ -94,26 +94,71 @@
 
 <section class="ahli" id="keahlian">
   <h2>Keahlian</h2>
-  <dl>
-    <div><dt>Rust</dt><dd>Aplikasi desktop: Kerjain, Rapiin</dd></div>
-    <div><dt>Flutter</dt><dd>Aplikasi mobile: Hafalin, Cubing.id</dd></div>
-    <div><dt>Laravel</dt><dd>Web dan database: Cubing.id, SIMAG-BPN</dd></div>
-    <div><dt>JavaScript</dt><dd>Antarmuka web: CubingCoach, halaman ini</dd></div>
-  </dl>
+  <div class="papan" data-kini="rust">
+    <div class="deret" role="tablist" aria-label="Bahasa dan framework">
+      <div class="bahasa"><button role="tab" id="t-rust" aria-controls="k-rust" aria-selected="true">Rust</button>
+        <div class="rincian"><div><p>Aplikasi desktop yang ringan</p><div class="dibuat"><a href="#kerjain" data-buka-dari="kerjain"><img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy">Kerjain</a><a href="#rapiin" data-buka-dari="rapiin"><img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy">Rapiin</a></div></div></div></div>
+      <div class="bahasa"><button role="tab" id="t-flutter" aria-controls="k-flutter" aria-selected="false">Flutter</button>
+        <div class="rincian"><div><p>Aplikasi mobile dari satu kode</p><div class="dibuat"><a href="#hafalin" data-buka-dari="hafalin"><img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy">Hafalin</a><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a></div></div></div></div>
+      <div class="bahasa"><button role="tab" id="t-laravel" aria-controls="k-laravel" aria-selected="false">Laravel</button>
+        <div class="rincian"><div><p>Web dengan akun dan database</p><div class="dibuat"><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a><a href="#barubelajar" data-buka-dari="barubelajar"><img src="gambar/ikon-barubelajar.svg" width="160" height="160" alt="" loading="lazy">Barubelajar.id</a><a href="#simag" data-buka-dari="simag"><img src="gambar/ikon-simag.svg" width="160" height="160" alt="" loading="lazy">SIMAG-BPN</a></div></div></div></div>
+      <div class="bahasa"><button role="tab" id="t-javascript" aria-controls="k-javascript" aria-selected="false">JavaScript</button>
+        <div class="rincian"><div><p>Antarmuka web tanpa framework</p><div class="dibuat"><a href="#cubingcoach" data-buka-dari="cubingcoach"><img src="gambar/ikon-cubingcoach.svg" width="160" height="160" alt="" loading="lazy">CubingCoach</a></div></div></div></div>
+    </div>
+    <div class="jendela-kode">
+      <figure class="kode" role="tabpanel" id="k-rust" aria-labelledby="t-rust"><figcaption><b>Setiap file diperiksa lagi tepat sebelum dihapus</b><a href="https://github.com/LAKAISHAGBSCODING/Rapiin/blob/main/src/scan.rs">scan.rs</a></figcaption><pre tabindex="0"><code><i class="k">let</i> m = std::fs::symlink_metadata(&amp;j.path).map_err(|_| <i class="s">&quot;</i><i class="s">File sudah tidak ada</i><i class="s">&quot;</i>.to_string())?;
+<i class="k">if</i> !m.is_file() {
+    <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">Bukan file biasa</i><i class="s">&quot;</i>.into());
+}
+<i class="k">if</i> m.len() != j.size || m.modified().ok() != j.mtime {
+    <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">File berubah sejak dipindai, pindai ulang dulu</i><i class="s">&quot;</i>.into());
+}
+<i class="k">let</i> real = std::fs::canonicalize(&amp;j.path).map_err(|_| <i class="s">&quot;</i><i class="s">Alamat asli file tidak terbaca</i><i class="s">&quot;</i>.to_string())?;</code></pre></figure>
+      <figure class="kode" role="tabpanel" id="k-flutter" aria-labelledby="t-flutter" hidden><figcaption><b>Menentukan kapan sebuah kata perlu diulang</b><a href="https://github.com/LAKAISHAGBSCODING/Hafalin/blob/main/lib/domain/status_rules.dart">status_rules.dart</a></figcaption><pre tabindex="0"><code><i class="c">/// Jarak ulas per level.</i>
+<i class="k">const</i> reviewIntervalDays = &lt;<i class="k">int</i>, <i class="k">int</i>&gt;{<i class="n">1</i>: <i class="n">1</i>, <i class="n">2</i>: <i class="n">3</i>, <i class="n">3</i>: <i class="n">7</i>, <i class="n">4</i>: <i class="n">14</i>, <i class="n">5</i>: <i class="n">30</i>};
+
+<i class="c">/// Kata sudah waktunya diulas kalau jadwalnya tidak setelah [now].</i>
+<i class="k">bool</i> isDue(WordProgress p, DateTime now) =&gt;
+    p.memorized &amp;&amp; p.nextReviewAt != <i class="k">null</i> &amp;&amp; !p.nextReviewAt!.isAfter(now);
+
+DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
+    addDays(startOfDay(now), reviewIntervalDays[level]!);</code></pre></figure>
+      <figure class="kode" role="tabpanel" id="k-laravel" aria-labelledby="t-laravel" hidden><figcaption><b>Mengantar pendaftar ke langkah yang tepat</b><a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN/blob/main/app/Http/Controllers/RegistrationController.php">RegistrationController.php</a></figcaption><pre tabindex="0"><code><i class="s">/** Langkah 2: unggah berkas. */</i>
+<i class="k">public</i> <i class="k">function</i> <i class="f">files</i>(Request $request)
+{
+    $registration = $request-&gt;user()-&gt;registration;
+
+    <i class="k">return</i> <i class="k">match</i> (<i class="k">true</i>) {
+        $registration === <i class="k">null</i> =&gt; to_route(<i class="s">&#x27;pendaftaran&#x27;</i>),
+        $registration-&gt;isSubmitted() =&gt; to_route(<i class="s">&#x27;status&#x27;</i>),
+        <i class="k">default</i> =&gt; view(<i class="s">&#x27;pendaftaran.berkas&#x27;</i>, [<i class="s">&#x27;user&#x27;</i> =&gt; $request-&gt;user()]),
+    };
+}</code></pre></figure>
+      <figure class="kode" role="tabpanel" id="k-javascript" aria-labelledby="t-javascript" hidden><figcaption><b>Dasar logika fuzzy yang menilai solve</b><a href="https://github.com/LAKAISHAGBSCODING/CubingCoach/blob/main/src/fuzzy/membership.js">membership.js</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> trap(x, [a, b, c, d]) {
+  <i class="c">// Di luar rentang trapesium → 0</i>
+  <i class="k">if</i> (x &lt; a || x &gt; d) <i class="k">return</i> <i class="n">0</i>;
+  <i class="c">// Bagian datar (puncak) → 1</i>
+  <i class="k">if</i> (x &gt;= b &amp;&amp; x &lt;= c) <i class="k">return</i> <i class="n">1</i>;
+  <i class="c">// Bagian naik: a ≤ x &lt; b</i>
+  <i class="k">if</i> (x &lt; b) <i class="k">return</i> (x - a) / (b - a);
+  <i class="c">// Bagian turun: c &lt; x ≤ d</i>
+  <i class="k">return</i> (d - x) / (d - c);
+}</code></pre></figure>
+    </div>
+  </div>
 </section>
 
 <section class="tentang" id="tentang">
-  <img src="gambar/faqih.webp" width="720" height="960" loading="lazy" alt="Faqih Lakaisha Putra dengan latar gedung kota di malam hari">
-  <div>
-    <h2>Saya mulai dari masalah yang saya alami sendiri.</h2>
-    <p>File laptop berantakan, jadi saya membuat Rapiin. Kerjaan tersebar di banyak tempat, jadi saya membuat Kerjain. Belajar bahasa Jerman butuh cara menghafal yang jujur, jadi saya membuat Hafalin.</p>
-    <ul>
-      <li><b>Universitas Lampung</b><span>Mahasiswa Ilmu Komputer</span></li>
-      <li><b>Cubing.id</b><span>Pembuat dan pengelola platform lomba online dengan 10 ribu pengguna</span></li>
-      <li><b>Barubelajar.id</b><span>Membuat platform belajar online bersama tim</span></li>
-      <li><b>Balamcubes</b><span>Kreator konten, 400+ video pendek dari naskah sampai editing</span></li>
-      <li><b>Fanztime</b><span>Penyelenggara 11 kompetisi online dengan 500+ peserta</span></li>
-    </ul>
+  <h2>Tentang</h2>
+  <div class="kotak">
+    <figure class="foto"><img src="gambar/faqih.webp" width="720" height="960" loading="lazy" alt="Faqih Lakaisha Putra dengan latar gedung kota di malam hari"><figcaption><b>Faqih Lakaisha Putra</b>Mahasiswa Ilmu Komputer, Universitas Lampung</figcaption></figure>
+    <div class="cerita"><h3>Saya mulai dari masalah yang saya alami sendiri.</h3>
+      <ul><li><a href="#rapiin" data-buka-dari="rapiin"><span>File laptop berantakan</span><b>Rapiin<img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy"></b></a></li><li><a href="#kerjain" data-buka-dari="kerjain"><span>Kerjaan tersebar di banyak tempat</span><b>Kerjain<img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy"></b></a></li><li><a href="#hafalin" data-buka-dari="hafalin"><span>Kosakata Jerman gampang lupa</span><b>Hafalin<img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy"></b></a></li></ul>
+    </div>
+    <a class="petak langit" href="#cubingid" data-buka-dari="cubingid"><strong>10 ribu</strong><p>pengguna di Cubing.id, platform lomba yang saya buat dan kelola</p><img class="intip" src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt=""></a>
+    <a class="petak ungu" href="#barubelajar" data-buka-dari="barubelajar"><strong>Satu tim</strong><p>membangun Barubelajar.id, platform belajar online</p><img class="intip" src="gambar/barubelajar.webp" width="1382" height="864" loading="lazy" alt=""></a>
+    <div class="petak merahmuda"><strong>400+</strong><p>video pendek untuk Balamcubes, dari naskah sampai editing</p><div class="klip" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div class="petak oranye"><strong>500+</strong><p>peserta di 11 kompetisi online bersama Fanztime</p><div class="podium" aria-hidden="true"><i>2</i><i>1</i><i>3</i></div></div>
   </div>
 </section>
 </main>
@@ -121,8 +166,8 @@
 
 <footer id="kontak">
   <h2>Punya ide yang mau dibuat jadi aplikasi?</h2>
-  <p><a class="surel" href="mailto:faqihlakaishaputra36@gmail.com">faqihlakaishaputra36@gmail.com</a></p>
-  <div class="aksi"><button class="tombol putih" id="salin">Salin email</button><a class="tombol bening" href="https://id.linkedin.com/in/faqih-lakaisha-putra-94b18a299">LinkedIn</a><a class="tombol bening" href="https://github.com/LAKAISHAGBSCODING">GitHub</a><a class="tombol bening" href="https://www.instagram.com/faqihlakaisha_">Instagram</a></div>
+  <div class="surat"><a href="mailto:faqihlakaishaputra36@gmail.com">faqihlakaishaputra36@gmail.com</a><button class="tombol" id="salin">Salin email</button></div>
+  <nav class="dok kontak" aria-label="Kontak"><a href="mailto:faqihlakaishaputra36@gmail.com"><img src="gambar/ikon-email.svg" width="64" height="64" alt="">Email</a><a href="https://id.linkedin.com/in/faqih-lakaisha-putra-94b18a299"><img src="gambar/ikon-linkedin.svg" width="64" height="64" alt="">LinkedIn</a><a href="https://github.com/LAKAISHAGBSCODING"><img src="gambar/ikon-github.svg" width="64" height="64" alt="">GitHub</a><a href="https://www.instagram.com/faqihlakaisha_"><img src="gambar/ikon-instagram.svg" width="64" height="64" alt="">Instagram</a></nav>
   <small>Tangkapan layar di halaman ini berasal dari aplikasi asli dengan data contoh.</small>
 </footer>
 <dialog class="lembar" id="d-cubingcoach" aria-labelledby="j-cubingcoach">
