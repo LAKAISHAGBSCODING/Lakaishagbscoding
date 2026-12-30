@@ -4,7 +4,7 @@ import irama from './irama.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lagu = [
-  { nama: 'Canon in D', oleh: 'Pachelbel, aransemen baru', file: '/musik/canon-in-d.m4a', irama: irama.canon, gambar: '/gambar/sampul-canon.svg' },
+  { nama: 'Canon in D', oleh: 'Pachelbel, aransemen baru', file: '/musik/canon-in-d.m4a', irama: irama.canon, masuk: 73.9, gambar: '/gambar/sampul-canon.svg' },
   { nama: 'Kunang-kunang', oleh: 'Musik orisinal', file: '/musik/kunang-kunang.m4a', irama: irama.kunang, gambar: '/gambar/sampul-kunang.svg' },
   { nama: 'Backburner', oleh: 'NIKI', id: '7gqdZpe7MlTLA59viClLoY', sampul: 'ab67616d00001e02d3997a4c208ac08dafff374f' },
   { nama: 'Halu', oleh: 'Feby Putri', id: '5AIUYHW46a5J59k0N73LmV', sampul: 'ab67616d00001e026b6e3d9d38e4a092742b3f62' },
@@ -15,8 +15,8 @@ const lagu = [
 ];
 const alamat = l => l.gambar ? new URL(l.gambar, location).href : `https://image-cdn-fa.spotifycdn.com/image/${l.sampul}`;
 const kotak = $('.putar'), pilih = $('.pilih-lagu'), saklar = $('.saklar'), daftar = $('.daftar');
-const ingat = v => { try { localStorage.setItem('musik', v); } catch {} };
-const dimatikan = () => { try { return localStorage.getItem('musik') === 'mati'; } catch { return false; } };
+const ingat = v => { try { sessionStorage.setItem('musik', v); } catch {} };
+const dimatikan = () => { try { return sessionStorage.getItem('musik') === 'mati'; } catch { return false; } };
 
 daftar.innerHTML = lagu.map(l => `<button><img class="sampul" src="${alamat(l)}" width="300" height="300" loading="lazy" alt=""><span><b>${l.nama}</b><small>${l.oleh}</small></span><b class="nada" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b></button>`).join('');
 const baris = $$('button', daftar), batang = $$('.nada').map(n => $$('u', n));
@@ -35,8 +35,13 @@ const tampil = () => {
 // Lagu sendiri: diputar penuh, lalu bergantian terus. Volumenya naik pelan di awal.
 const sendiri = new Audio(); sendiri.preload = 'none'; sendiri.src = lagu[0].file;
 const KERAS = .7; let naik;
+// Yang pertama terdengar langsung beberapa detik menjelang bagian terkenalnya. Putaran berikutnya mulai dari awal.
+let masuk = lagu[0].masuk;
+const lompatMasuk = () => { if (masuk && pakaiSendiri() && kini === 0) { sendiri.currentTime = masuk; masuk = 0; } };
+sendiri.addEventListener('loadedmetadata', lompatMasuk);
 const bunyikan = () => {
   const f = new URL(lagu[kini].file, location).href; if (sendiri.src !== f) sendiri.src = f;
+  if (sendiri.readyState) lompatMasuk();
   clearInterval(naik); sendiri.volume = .05;
   naik = setInterval(() => { sendiri.volume = Math.min(KERAS, sendiri.volume + .05); if (sendiri.volume >= KERAS) clearInterval(naik); }, 60);
   return sendiri.play();
@@ -102,10 +107,11 @@ document.addEventListener('visibilitychange', () => {
 
 // Browser menahan suara sampai ada klik atau ketukan pertama. Kalau sudah boleh, langsung bunyi.
 if (!dimatikan()) {
-  const pemicu = ['pointerup', 'keydown'];
+  const pemicu = ['pointerdown', 'pointerup', 'keydown'];
   const lepas = () => pemicu.forEach(x => removeEventListener(x, awal, true));
   const awal = async e => {
-    if (kotak.contains(e.target) || e.key === 'Escape') return;
+    // Mouse sudah boleh bersuara sejak ditekan, jari baru setelah diangkat.
+    if (kotak.contains(e.target) || e.key === 'Escape' || e.type === 'pointerdown' && e.pointerType !== 'mouse') return;
     if (mulai) return lepas();
     if (await putar(0)) lepas(); else if (!bunyi) { mulai = false; tampil(); }
   };
@@ -114,7 +120,7 @@ if (!dimatikan()) {
     sendiri.preload = 'auto'; if (mulai) return;
     bunyikan().then(() => { if (dimatikan()) return sendiri.pause(); lepas(); kini = 0; mulai = main = bunyi = true; tampil(); }, () => clearInterval(naik));
   };
-  document.readyState === 'complete' ? siap() : addEventListener('load', siap);
+  siap();
 }
 
 // Batang mengikuti suara asli lagu sendiri. Suara dari Spotify tidak bisa dibaca halaman ini, jadi untuk itu geraknya ditiru.
