@@ -44,7 +44,7 @@ h1 .nada{width:.47em;height:.7em;margin-top:.105em;color:#8fdcff}
 .daftar button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px 8px 8px;border-radius:20px;background:none;text-align:left}.daftar button:hover{background:#eef4fc}.daftar [aria-current=true]{background:#e3eeff}
 .daftar .sampul{width:48px;height:48px;border-radius:10px}.daftar button>span{flex:1;min-width:0}.daftar b:not(.nada),.daftar small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.daftar small{display:block}.daftar b:not(.nada){display:block;font-size:16px;line-height:1.25}.daftar small{color:var(--redup);font-size:14px}
 .daftar .nada{width:22px;height:18px;margin-left:auto;color:var(--biru);visibility:hidden}.daftar [aria-current=true] .nada{visibility:visible}
-.spot{position:fixed;z-index:9;right:18px;bottom:18px;width:320px;height:80px;border-radius:14px;overflow:hidden;box-shadow:0 18px 46px #02235c4d;opacity:0;pointer-events:none;transition:opacity .3s}.spot.ada{opacity:1;pointer-events:auto}
+.spot{position:fixed;z-index:9;right:18px;bottom:18px;width:320px;height:80px;border-radius:14px;overflow:hidden;opacity:0;pointer-events:none}
 @keyframes naik{from{opacity:0;transform:translateY(.45em) rotate(7deg)}}
 .baris{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:clamp(18px,3vh,32px);padding-inline:.5vw}
 .buka p{max-width:27em;font-size:clamp(18px,1.55vw,23px);font-weight:500;line-height:1.4}

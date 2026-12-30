@@ -10,7 +10,7 @@ const lagu = [
   { nama: "You'll Be in My Heart", oleh: 'NIKI', id: '1UPB5rYJ0bzn6mNSoAHrZC', sampul: 'ab67616d00001e027cd329ea4a204a8a47caf3d5' },
 ];
 const alamat = l => `https://image-cdn-fa.spotifycdn.com/image/${l.sampul}`;
-const kotak = $('.putar'), pilih = $('.pilih-lagu'), saklar = $('.saklar'), daftar = $('.daftar'), spot = $('.spot');
+const kotak = $('.putar'), pilih = $('.pilih-lagu'), saklar = $('.saklar'), daftar = $('.daftar');
 const ingat = v => { try { localStorage.setItem('musik', v); } catch {} };
 const dimatikan = () => { try { return localStorage.getItem('musik') === 'mati'; } catch { return false; } };
 
@@ -26,7 +26,6 @@ const tampil = () => {
   pilih.setAttribute('aria-label', `Pilih lagu, sekarang ${l.nama}`);
   saklar.setAttribute('aria-label', main ? 'Matikan musik' : 'Putar musik');
   baris.forEach((b, n) => b.setAttribute('aria-current', mulai && n === kini));
-  const ada = mulai && !!kendali; spot.classList.toggle('ada', ada); spot.inert = !ada;
 };
 
 // Spotify
@@ -55,7 +54,7 @@ const spotify = () => siapkan ||= new Promise((ok, gagal) => {
 
 const putar = async n => {
   const g = ++giliran, sama = mulai && n === kini; kini = n % lagu.length; mulai = main = true; bunyi = false; clearTimeout(jaga); tampil();
-  // Kalau Spotify menahan suaranya, pemutarnya tetap tampil supaya bisa ditekan langsung.
+  // Kalau Spotify menahan suaranya, tombol di menu kembali ke posisi mati.
   const gagal = () => { if (g === giliran && !bunyi) { main = false; tampil(); } };
   try {
     const c = kendali || await spotify(); if (g !== giliran || !main) return;
