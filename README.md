@@ -19,3 +19,5 @@ Developer dan mahasiswa Ilmu Komputer Universitas Lampung. Saya membuat aplikasi
 **Kontak:** [Email](mailto:faqihlakaishaputra36@gmail.com), [LinkedIn](https://id.linkedin.com/in/faqih-lakaisha-putra-94b18a299), [Instagram](https://www.instagram.com/faqihlakaisha_)
 
 Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.
+
+Musik latar dibuat khusus untuk halaman ini dengan instrumen FluidR3 (lisensi MIT). Backburner dan Halu diputar lewat pemutar resmi Spotify.

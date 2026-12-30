@@ -26,8 +26,14 @@
     <a href="#keahlian">Keahlian</a>
     <a href="#tentang">Tentang</a>
   </nav>
-  <button class="putar" aria-label="Jeda pergantian proyek"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt=""><span>Cubing.id</span><b class="nada" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b></button>
+  <div class="putar">
+    <button class="pilih-lagu" aria-expanded="false" aria-controls="daftar" aria-label="Pilih lagu"><i class="sampul"></i><span>Putar musik</span></button>
+    <button class="saklar" aria-label="Putar musik"><b class="nada" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b></button>
+    <div class="daftar" id="daftar" hidden></div>
+  </div>
   <a class="tombol kecil" href="#kontak">Hubungi saya</a>
+  <button class="tombol kecil buka-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><a class="tombol" href="#kontak">Hubungi saya</a></nav>
 </header>
 
 <main id="atas">
@@ -46,8 +52,8 @@
       <a class="geser" href="#kerjain" data-id="kerjain" data-nama="Kerjain" data-ket="Meja kerja harian untuk Windows" draggable="false" aria-label="Kerjain: Meja kerja harian untuk Windows"><img class="jendela" src="gambar/kerjain-hari.webp" width="1600" height="1000" alt="" draggable="false"></a>
       <a class="geser" href="#hafalin" data-id="hafalin" data-nama="Hafalin" data-ket="Hafalan kosakata untuk bahasa apa pun" draggable="false" aria-label="Hafalin: Hafalan kosakata untuk bahasa apa pun"><span class="hp"><img src="gambar/hafalin-obrolan.webp" width="620" height="1377" alt="" draggable="false"></span><span class="hp"><img src="gambar/hafalin-pelajaran.webp" width="620" height="1377" alt="" draggable="false"></span><span class="hp"><img src="gambar/hafalin-statistik.webp" width="620" height="1377" alt="" draggable="false"></span></a>
       <a class="geser" href="#rapiin" data-id="rapiin" data-nama="Rapiin" data-ket="Merapikan isi laptop dengan aman" draggable="false" aria-label="Rapiin: Merapikan isi laptop dengan aman"><img class="jendela" src="gambar/rapiin-file.webp" width="1600" height="1000" alt="" draggable="false"></a>
-      <a class="geser" href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN" data-id="simag" data-nama="SIMAG-BPN" data-ket="Sistem magang kantor ATR/BPN" draggable="false" aria-label="SIMAG-BPN: Sistem magang kantor ATR/BPN"><img class="jendela" src="gambar/simag.webp" width="1600" height="1000" alt="" draggable="false"></a>
-      <a class="geser" href="https://github.com/LAKAISHAGBSCODING/CubingCoach" data-id="cubingcoach" data-nama="CubingCoach" data-ket="Penilaian performa dengan logika fuzzy" draggable="false" aria-label="CubingCoach: Penilaian performa dengan logika fuzzy"><img class="jendela" src="gambar/cubingcoach.webp" width="1600" height="1000" alt="" draggable="false"></a>
+      <a class="geser" href="#simag" data-id="simag" data-nama="SIMAG-BPN" data-ket="Sistem magang kantor ATR/BPN" draggable="false" aria-label="SIMAG-BPN: Sistem magang kantor ATR/BPN"><img class="jendela" src="gambar/simag.webp" width="1600" height="1000" alt="" draggable="false"></a>
+      <a class="geser" href="#cubingcoach" data-id="cubingcoach" data-nama="CubingCoach" data-ket="Nilai solve rubikmu dari 0 sampai 100" draggable="false" aria-label="CubingCoach: Penilaian performa dengan logika fuzzy"><img class="jendela" src="gambar/cubingcoach.webp" width="1600" height="1000" alt="" draggable="false"></a>
     </div>
   </div>
   <div class="judul" aria-live="polite"><b>Cubing.id</b><span>Platform lomba online, 10 ribu pengguna</span></div>
@@ -79,8 +85,8 @@
     </a>
   </div>
   <div class="lain">
-  <a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN"><b>SIMAG-BPN</b><span>Sistem magang kantor ATR/BPN, proyek tim, versi awal</span><em>Laravel</em></a>
-  <a href="https://github.com/LAKAISHAGBSCODING/CubingCoach"><b>CubingCoach</b><span>Menilai performa dengan logika fuzzy, proyek tim</span><em>JavaScript, Vite</em></a>
+  <a href="#simag" data-buka="simag"><b>SIMAG-BPN</b><span>Sistem magang kantor ATR/BPN, proyek tim, versi awal</span><em>Laravel</em></a>
+  <a href="#cubingcoach" data-buka="cubingcoach"><b>CubingCoach</b><span>Menilai solve rubik dengan logika fuzzy, proyek tim</span><em>JavaScript, Vite</em></a>
   </div>
 </section>
 
@@ -109,6 +115,7 @@
   </div>
 </section>
 </main>
+<div class="spot" aria-label="Pemutar Spotify" inert><div id="spotify"></div></div>
 
 <footer id="kontak">
   <h2>Punya ide yang mau dibuat jadi aplikasi?</h2>
@@ -116,6 +123,42 @@
   <div class="aksi"><button class="tombol putih" id="salin">Salin email</button><a class="tombol bening" href="https://id.linkedin.com/in/faqih-lakaisha-putra-94b18a299">LinkedIn</a><a class="tombol bening" href="https://github.com/LAKAISHAGBSCODING">GitHub</a><a class="tombol bening" href="https://www.instagram.com/faqihlakaisha_">Instagram</a></div>
   <small>Tangkapan layar di halaman ini berasal dari aplikasi asli dengan data contoh.</small>
 </footer>
+<dialog class="lembar" id="d-cubingcoach" aria-labelledby="j-cubingcoach">
+  <div class="isi">
+    <div class="peraga merahmuda"><div class="skala"><svg class="gauge" viewBox="0 0 200 112" aria-hidden="true"><path d="M16 104a84 84 0 0 1 168 0"/><path class="busur" pathLength="100" d="M16 104a84 84 0 0 1 168 0"/></svg><div class="hasil-skor" aria-live="polite"><span class="angka">0</span><span class="tingkat"></span></div>
+      <svg class="kurva" viewBox="0 0 200 62" aria-hidden="true"><path class="luas"/><path class="dasar" d="M0 60.5h200"/><line class="titik" y1="0" y2="60"/></svg><div class="sumbu"><span>Pemula</span><span>Menengah</span><span>Mahir</span></div></div></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-cubingcoach.svg" width="160" height="160" alt=""><h2 id="j-cubingcoach">CubingCoach</h2><button class="tutup" aria-label="Tutup CubingCoach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Menilai satu kali solve rubik dari 0 sampai 100 dengan logika fuzzy Mamdani, lalu memberi saran latihan. Proyek tim.</p>
+      <div class="coba geseran">
+        <label>Putaran per detik<output></output><input type="range" name="tps" min="0" max="12" step="0.1" value="4"></label><label>Jumlah gerakan<output></output><input type="range" name="gerakan" min="30" max="150" step="1" value="58"></label><label>Waktu diam<output></output><input type="range" name="jeda" min="0" max="100" step="1" value="15"></label>
+        <div class="contoh"><button data-contoh="1.8,120,55">Baru belajar</button><button data-contoh="5,60,18">Sudah lancar</button><button data-contoh="9.5,50,6">Siap lomba</button></div>
+        <div class="saran" aria-live="polite"></div>
+      </div>
+      <ul>
+        <li>Data solve bisa masuk otomatis dari smart cube lewat Bluetooth</li>
+        <li>27 aturan fuzzy, batas nilainya dari wawancara empat pakar</li>
+        <li>Mesin hitungnya ditulis sendiri tanpa library fuzzy</li>
+      </ul>
+      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/CubingCoach">Lihat kode</a></p>
+    </div>
+  </div>
+</dialog>
+<dialog class="lembar" id="d-simag" aria-labelledby="j-simag">
+  <div class="isi">
+    <div class="peraga langit"><img class="layar" src="gambar/simag.webp" width="1600" height="1000" loading="lazy" alt="Halaman depan SIMAG-BPN"></div>
+    <div class="teks">
+      <header><img class="ikon" src="gambar/ikon-simag.svg" width="160" height="160" alt=""><h2 id="j-simag">SIMAG-BPN</h2><button class="tutup" aria-label="Tutup SIMAG-BPN"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+      <p class="inti">Sistem informasi magang di kantor ATR/BPN. Proyek tim, masih versi awal.</p>
+      <ul>
+        <li>Pendaftaran magang dan pengiriman berkas dalam satu alur</li>
+        <li>Status seleksi bisa dipantau, termasuk jawaban undangan wawancara</li>
+        <li>Dibuat dengan Laravel, tampilannya mengikuti desain Figma</li>
+      </ul>
+      <p class="tautan"><a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN">Lihat kode</a></p>
+    </div>
+  </div>
+</dialog>
 <dialog class="lembar" id="d-kerjain" aria-labelledby="j-kerjain">
   <div class="isi">
     <div class="peraga oranye"><div class="pilih" role="group" aria-label="Halaman Kerjain">
@@ -186,11 +229,17 @@
 </dialog>
 <dialog class="lembar" id="d-cubingid" aria-labelledby="j-cubingid">
   <div class="isi">
-    <div class="peraga kuning"><img class="layar" src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt="Halaman Latihan di cubing.id, dengan pilihan cabang dan mode"></div>
+    <div class="peraga kuning"><div class="pilih" role="group" aria-label="Isi panel"><button aria-pressed="true">Main rubik</button><button aria-pressed="false">Lihat web</button></div>
+      <div class="arena"><div class="kubus" aria-label="Rubik 3D"></div></div>
+      <div class="coba kontrol">
+        <div class="atas"><output class="waktu">0,00</output><a class="tombol kecil nilai-solve" href="#cubingcoach" hidden>Nilai solve ini</a></div>
+        <p class="pesan" aria-live="polite">Geser satu baris stiker untuk memutarnya.</p>
+        <div class="contoh aksi-rubik"><button class="gampang">Acak gampang</button><button class="penuh">Acak penuh</button><button class="otomatis">Selesaikan</button></div>
+      </div>
+      <img class="layar" hidden src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt="Halaman Latihan di cubing.id, dengan pilihan cabang dan mode"></div>
     <div class="teks">
       <header><img class="ikon" src="gambar/ikon-cubingid.webp" width="160" height="160" alt=""><h2 id="j-cubingid">Cubing.id</h2><button class="tutup" aria-label="Tutup Cubing.id"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
       <p class="inti">Platform lomba rubik online dengan 10 ribu pengguna. Saya membuat webnya dari nol, mengelolanya sampai sekarang, dan membuat aplikasi Android dengan server yang sama.</p>
-      
       <ul>
         <li>Web dengan Laravel, aplikasi Android dengan Flutter</li>
         <li>Lomba harian dengan soal yang sama untuk semua peserta</li>

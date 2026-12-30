@@ -1,4 +1,7 @@
 import { baca, dekat, tgl } from './kerjain-inti.js';
+import './musik.js';
+import './rubik.js';
+import './nilai.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const buat = (tag, kelas, teks) => { const e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; };
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,7 +9,7 @@ const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Tumpukan proyek: `p` adalah posisi pecahan yang dikejar pegas menuju `t`. Yang terdekat dengan `p` ada di depan.
 const asal = {};
 {
-  const putar = $('.putar'), p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
+  const p0 = $('.panggung'), dek = $('.dek'), kartu = $$('.geser'), dok = $$('.dok button'), judul = $('.judul'), N = kartu.length;
   let p = 0, v = 0, t = 0, miring = tenang ? 0 : 1, tujuMiring = miring, lalu = 0, jalan = false, tarik = null, depan = 0, geserTadi = false;
   const mod = n => ((n % N) + N) % N, jarak = i => { const d = mod(i - p); return d > N / 2 ? d - N : d; };
   const gambar = () => {
@@ -26,7 +29,6 @@ const asal = {};
       dok.forEach((b, i) => b.setAttribute('aria-pressed', i === kini));
       kartu.forEach((k, i) => { k.tabIndex = i === kini ? 0 : -1; });
       judul.firstElementChild.textContent = kartu[kini].dataset.nama; judul.lastElementChild.textContent = kartu[kini].dataset.ket;
-      $('img', putar).src = $('img', dok[kini]).src; $('span', putar).textContent = kartu[kini].dataset.nama;
       judul.classList.remove('ganti'); void judul.offsetWidth; judul.classList.add('ganti');
     }
   };
@@ -75,16 +77,13 @@ const asal = {};
   if (!tenang) { addEventListener('scroll', gulir, { passive: true }); gulir(); }
   addEventListener('resize', gambar);
   gambar();
-  // Pemutar di menu: proyek berganti seperti lagu, dan bisa dijeda.
-  let main = !tenang, tunda = 0, diAtas = false;
-  const atur = () => { document.body.classList.toggle('henti', !main); putar.setAttribute('aria-label', main ? 'Jeda pergantian proyek' : 'Putar pergantian proyek'); judul.setAttribute('aria-live', main ? 'off' : 'polite'); };
-  putar.onclick = () => { main = !main; atur(); if (main) { tunda = 0; ke(Math.round(t) + 1); } };
+  // Berganti sendiri, dan menunggu kalau pengunjung sedang melihat-lihat.
+  let tunda = 0, diAtas = false;
   [p0, $('.dok')].forEach(e => {
     ['pointerdown', 'focusin', 'wheel'].forEach(n => e.addEventListener(n, () => { tunda = Date.now() + 9000; }, { passive: true }));
     e.addEventListener('pointerenter', v => { diAtas = v.pointerType === 'mouse'; }); e.addEventListener('pointerleave', () => { diAtas = false; });
   });
-  setInterval(() => { if (main && !diAtas && !tarik && Date.now() > tunda && !document.hidden && scrollY < innerHeight && !$('dialog[open]')) ke(Math.round(t) + 1); }, 4200);
-  atur();
+  if (!tenang) setInterval(() => { if (!diAtas && !tarik && Date.now() > tunda && !document.hidden && scrollY < innerHeight && !$('dialog[open]')) ke(Math.round(t) + 1); }, 4200);
 }
 
 let bukaProyek;
@@ -196,6 +195,15 @@ let bukaProyek;
   const susun = () => file.forEach(([e, x, y]) => { e.style.left = x * 20 + '%'; e.style.top = 11 + y * 17.8 + '%'; e.style.rotate = '0deg'; });
   tombol.onclick = () => { rapi = !rapi; rapi ? susun() : acak(); meja.classList.toggle('rapi', rapi); tombol.textContent = rapi ? 'Acak lagi' : 'Rapikan'; hasil.textContent = rapi ? '20 file sudah dikelompokkan ke 5 jenis.' : '20 file dengan jenis campur aduk.'; };
   acak();
+}
+
+// Menu di layar kecil.
+{
+  const tombol = $('.buka-menu'), menu = $('.menu'), buka = v => { menu.hidden = !v; tombol.setAttribute('aria-expanded', v); };
+  tombol.onclick = () => buka(menu.hidden);
+  menu.addEventListener('click', e => { if (e.target.closest('a')) buka(false); });
+  addEventListener('pointerdown', e => { if (!menu.contains(e.target) && !tombol.contains(e.target)) buka(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { buka(false); tombol.focus(); } });
 }
 
 $('#salin').onclick = async e => {
