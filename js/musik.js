@@ -92,7 +92,7 @@ if (!tenang) {
   const gambar = w => {
     requestAnimationFrame(gambar); if (document.hidden) return;
     for (let i = 0; i < 5; i++) {
-      let t = bunyi || !mulai ? .5 + .3 * Math.sin(w / (170 + i * 37) + i * 2) + .18 * Math.sin(w / (91 + i * 13) + i) : .16;
+      let t = bunyi || !mulai ? .5 + .3 * Math.sin(w / (170 + i * 37) + i * 2) + .18 * Math.sin(w / (91 + i * 13) + i) : [.38, .62, .46, .72, .34][i];
       t = Math.max(.12, Math.min(1, t)); tinggi[i] += (t - tinggi[i]) * (t > tinggi[i] ? .38 : .14);
       for (const b of batang) b[i].style.transform = `scaleY(${tinggi[i].toFixed(3)})`;
     }

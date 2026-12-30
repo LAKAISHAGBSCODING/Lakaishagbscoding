@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://lakaishagbscoding.vercel.app/gambar/sampul.jpg">
 <meta property="og:url" content="https://lakaishagbscoding.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
+<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.dataset.tema='gelap'}catch{}</script>
 <link rel="icon" href="/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/gaya.css">
@@ -31,9 +32,10 @@
     <button class="saklar" aria-label="Putar musik"><b class="nada" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></b></button>
     <div class="daftar" id="daftar" hidden></div>
   </div>
+  <button class="tema" aria-label="Pakai tema gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg></button>
   <a class="tombol kecil" href="#kontak">Hubungi saya</a>
   <button class="tombol kecil buka-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><a class="tombol" href="#kontak">Hubungi saya</a></nav>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#tentang">Tentang</a><button class="tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="surya"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g></svg><span>Tema gelap</span></button><a class="tombol" href="#kontak">Hubungi saya</a></nav>
 </header>
 
 <main id="atas">
@@ -94,27 +96,25 @@
 
 <section class="ahli" id="keahlian">
   <h2>Keahlian</h2>
-  <div class="papan" data-kini="rust">
+  <div class="papan">
     <div class="deret" role="tablist" aria-label="Bahasa dan framework">
-      <div class="bahasa"><button role="tab" id="t-rust" aria-controls="k-rust" aria-selected="true">Rust</button>
-        <div class="rincian"><div><p>Aplikasi desktop yang ringan</p><div class="dibuat"><a href="#kerjain" data-buka-dari="kerjain"><img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy">Kerjain</a><a href="#rapiin" data-buka-dari="rapiin"><img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy">Rapiin</a></div></div></div></div>
-      <div class="bahasa"><button role="tab" id="t-flutter" aria-controls="k-flutter" aria-selected="false">Flutter</button>
-        <div class="rincian"><div><p>Aplikasi mobile dari satu kode</p><div class="dibuat"><a href="#hafalin" data-buka-dari="hafalin"><img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy">Hafalin</a><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a></div></div></div></div>
-      <div class="bahasa"><button role="tab" id="t-laravel" aria-controls="k-laravel" aria-selected="false">Laravel</button>
-        <div class="rincian"><div><p>Web dengan akun dan database</p><div class="dibuat"><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a><a href="#barubelajar" data-buka-dari="barubelajar"><img src="gambar/ikon-barubelajar.svg" width="160" height="160" alt="" loading="lazy">Barubelajar.id</a><a href="#simag" data-buka-dari="simag"><img src="gambar/ikon-simag.svg" width="160" height="160" alt="" loading="lazy">SIMAG-BPN</a></div></div></div></div>
-      <div class="bahasa"><button role="tab" id="t-javascript" aria-controls="k-javascript" aria-selected="false">JavaScript</button>
-        <div class="rincian"><div><p>Antarmuka web tanpa framework</p><div class="dibuat"><a href="#cubingcoach" data-buka-dari="cubingcoach"><img src="gambar/ikon-cubingcoach.svg" width="160" height="160" alt="" loading="lazy">CubingCoach</a></div></div></div></div>
+      <button role="tab" id="t-rust" aria-controls="k-rust" aria-selected="true"><b>Rust</b><span>Aplikasi desktop yang ringan</span></button>
+      <button role="tab" id="t-flutter" aria-controls="k-flutter" aria-selected="false"><b>Flutter</b><span>Aplikasi mobile dari satu kode</span></button>
+      <button role="tab" id="t-laravel" aria-controls="k-laravel" aria-selected="false"><b>Laravel</b><span>Web dengan akun dan database</span></button>
+      <button role="tab" id="t-javascript" aria-controls="k-javascript" aria-selected="false"><b>JavaScript</b><span>Web tanpa framework</span></button>
     </div>
     <div class="jendela-kode">
-      <figure class="kode" role="tabpanel" id="k-rust" aria-labelledby="t-rust"><figcaption><b>Setiap file diperiksa lagi tepat sebelum dihapus</b><a href="https://github.com/LAKAISHAGBSCODING/Rapiin/blob/main/src/scan.rs">scan.rs</a></figcaption><pre tabindex="0"><code><i class="k">let</i> m = std::fs::symlink_metadata(&amp;j.path).map_err(|_| <i class="s">&quot;</i><i class="s">File sudah tidak ada</i><i class="s">&quot;</i>.to_string())?;
+      <figure class="kode" role="tabpanel" id="k-rust" aria-labelledby="t-rust"><figcaption><b>Setiap file diperiksa lagi tepat sebelum dihapus</b><a href="https://github.com/LAKAISHAGBSCODING/Rapiin/blob/main/src/scan.rs">scan.rs</a></figcaption><pre tabindex="0"><code><i class="k">let</i> m = std::fs::symlink_metadata(&amp;j.path)
+    .map_err(|_| <i class="s">&quot;</i><i class="s">File sudah tidak ada</i><i class="s">&quot;</i>.to_string())?;
 <i class="k">if</i> !m.is_file() {
     <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">Bukan file biasa</i><i class="s">&quot;</i>.into());
 }
 <i class="k">if</i> m.len() != j.size || m.modified().ok() != j.mtime {
     <i class="k">return</i> Err(<i class="s">&quot;</i><i class="s">File berubah sejak dipindai, pindai ulang dulu</i><i class="s">&quot;</i>.into());
 }
-<i class="k">let</i> real = std::fs::canonicalize(&amp;j.path).map_err(|_| <i class="s">&quot;</i><i class="s">Alamat asli file tidak terbaca</i><i class="s">&quot;</i>.to_string())?;</code></pre></figure>
-      <figure class="kode" role="tabpanel" id="k-flutter" aria-labelledby="t-flutter" hidden><figcaption><b>Menentukan kapan sebuah kata perlu diulang</b><a href="https://github.com/LAKAISHAGBSCODING/Hafalin/blob/main/lib/domain/status_rules.dart">status_rules.dart</a></figcaption><pre tabindex="0"><code><i class="c">/// Jarak ulas per level.</i>
+<i class="k">let</i> real = std::fs::canonicalize(&amp;j.path)
+    .map_err(|_| <i class="s">&quot;</i><i class="s">Alamat asli file tidak terbaca</i><i class="s">&quot;</i>.to_string())?;</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#kerjain" data-buka-dari="kerjain"><img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy">Kerjain</a><a href="#rapiin" data-buka-dari="rapiin"><img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy">Rapiin</a></div></figure>
+      <figure class="kode" role="tabpanel" id="k-flutter" aria-labelledby="t-flutter" inert><figcaption><b>Menentukan kapan sebuah kata perlu diulang</b><a href="https://github.com/LAKAISHAGBSCODING/Hafalin/blob/main/lib/domain/status_rules.dart">status_rules.dart</a></figcaption><pre tabindex="0"><code><i class="c">/// Jarak ulas per level.</i>
 <i class="k">const</i> reviewIntervalDays = &lt;<i class="k">int</i>, <i class="k">int</i>&gt;{<i class="n">1</i>: <i class="n">1</i>, <i class="n">2</i>: <i class="n">3</i>, <i class="n">3</i>: <i class="n">7</i>, <i class="n">4</i>: <i class="n">14</i>, <i class="n">5</i>: <i class="n">30</i>};
 
 <i class="c">/// Kata sudah waktunya diulas kalau jadwalnya tidak setelah [now].</i>
@@ -122,8 +122,8 @@
     p.memorized &amp;&amp; p.nextReviewAt != <i class="k">null</i> &amp;&amp; !p.nextReviewAt!.isAfter(now);
 
 DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
-    addDays(startOfDay(now), reviewIntervalDays[level]!);</code></pre></figure>
-      <figure class="kode" role="tabpanel" id="k-laravel" aria-labelledby="t-laravel" hidden><figcaption><b>Mengantar pendaftar ke langkah yang tepat</b><a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN/blob/main/app/Http/Controllers/RegistrationController.php">RegistrationController.php</a></figcaption><pre tabindex="0"><code><i class="s">/** Langkah 2: unggah berkas. */</i>
+    addDays(startOfDay(now), reviewIntervalDays[level]!);</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#hafalin" data-buka-dari="hafalin"><img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy">Hafalin</a><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a></div></figure>
+      <figure class="kode" role="tabpanel" id="k-laravel" aria-labelledby="t-laravel" inert><figcaption><b>Mengantar pendaftar ke langkah yang tepat</b><a href="https://github.com/LAKAISHAGBSCODING/SIMAG-BPN/blob/main/app/Http/Controllers/RegistrationController.php">RegistrationController.php</a></figcaption><pre tabindex="0"><code><i class="s">/** Langkah 2: unggah berkas. */</i>
 <i class="k">public</i> <i class="k">function</i> <i class="f">files</i>(Request $request)
 {
     $registration = $request-&gt;user()-&gt;registration;
@@ -133,8 +133,8 @@ DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
         $registration-&gt;isSubmitted() =&gt; to_route(<i class="s">&#x27;status&#x27;</i>),
         <i class="k">default</i> =&gt; view(<i class="s">&#x27;pendaftaran.berkas&#x27;</i>, [<i class="s">&#x27;user&#x27;</i> =&gt; $request-&gt;user()]),
     };
-}</code></pre></figure>
-      <figure class="kode" role="tabpanel" id="k-javascript" aria-labelledby="t-javascript" hidden><figcaption><b>Dasar logika fuzzy yang menilai solve</b><a href="https://github.com/LAKAISHAGBSCODING/CubingCoach/blob/main/src/fuzzy/membership.js">membership.js</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> trap(x, [a, b, c, d]) {
+}</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="160" height="160" alt="" loading="lazy">Cubing.id</a><a href="#barubelajar" data-buka-dari="barubelajar"><img src="gambar/ikon-barubelajar.svg" width="160" height="160" alt="" loading="lazy">Barubelajar.id</a><a href="#simag" data-buka-dari="simag"><img src="gambar/ikon-simag.svg" width="160" height="160" alt="" loading="lazy">SIMAG-BPN</a></div></figure>
+      <figure class="kode" role="tabpanel" id="k-javascript" aria-labelledby="t-javascript" inert><figcaption><b>Dasar logika fuzzy yang menilai solve</b><a href="https://github.com/LAKAISHAGBSCODING/CubingCoach/blob/main/src/fuzzy/membership.js">membership.js</a></figcaption><pre tabindex="0"><code><i class="k">export</i> <i class="k">function</i> trap(x, [a, b, c, d]) {
   <i class="c">// Di luar rentang trapesium → 0</i>
   <i class="k">if</i> (x &lt; a || x &gt; d) <i class="k">return</i> <i class="n">0</i>;
   <i class="c">// Bagian datar (puncak) → 1</i>
@@ -143,7 +143,7 @@ DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
   <i class="k">if</i> (x &lt; b) <i class="k">return</i> (x - a) / (b - a);
   <i class="c">// Bagian turun: c &lt; x ≤ d</i>
   <i class="k">return</i> (d - x) / (d - c);
-}</code></pre></figure>
+}</code></pre><div class="dibuat"><span>Dipakai di</span><a href="#cubingcoach" data-buka-dari="cubingcoach"><img src="gambar/ikon-cubingcoach.svg" width="160" height="160" alt="" loading="lazy">CubingCoach</a></div></figure>
     </div>
   </div>
 </section>
@@ -155,10 +155,10 @@ DateTime scheduleFor(<i class="k">int</i> level, DateTime now) =&gt;
     <div class="cerita"><h3>Saya mulai dari masalah yang saya alami sendiri.</h3>
       <ul><li><a href="#rapiin" data-buka-dari="rapiin"><span>File laptop berantakan</span><b>Rapiin<img src="gambar/ikon-rapiin.webp" width="160" height="160" alt="" loading="lazy"></b></a></li><li><a href="#kerjain" data-buka-dari="kerjain"><span>Kerjaan tersebar di banyak tempat</span><b>Kerjain<img src="gambar/ikon-kerjain.webp" width="160" height="160" alt="" loading="lazy"></b></a></li><li><a href="#hafalin" data-buka-dari="hafalin"><span>Kosakata Jerman gampang lupa</span><b>Hafalin<img src="gambar/ikon-hafalin.webp" width="160" height="160" alt="" loading="lazy"></b></a></li></ul>
     </div>
-    <a class="petak langit" href="#cubingid" data-buka-dari="cubingid"><strong>10 ribu</strong><p>pengguna di Cubing.id, platform lomba yang saya buat dan kelola</p><img class="intip" src="gambar/cubingid.webp" width="1377" height="868" loading="lazy" alt=""></a>
-    <a class="petak ungu" href="#barubelajar" data-buka-dari="barubelajar"><strong>Satu tim</strong><p>membangun Barubelajar.id, platform belajar online</p><img class="intip" src="gambar/barubelajar.webp" width="1382" height="864" loading="lazy" alt=""></a>
-    <div class="petak merahmuda"><strong>400+</strong><p>video pendek untuk Balamcubes, dari naskah sampai editing</p><div class="klip" aria-hidden="true"><i></i><i></i><i></i></div></div>
-    <div class="petak oranye"><strong>500+</strong><p>peserta di 11 kompetisi online bersama Fanztime</p><div class="podium" aria-hidden="true"><i>2</i><i>1</i><i>3</i></div></div>
+    <a class="petak utama" href="#cubingid" data-buka-dari="cubingid"><img src="gambar/ikon-cubingid.webp" width="64" height="64" alt="" loading="lazy"><strong>10 ribu</strong><p>pengguna di Cubing.id, platform lomba yang saya buat dan kelola</p></a>
+    <a class="petak" href="#barubelajar" data-buka-dari="barubelajar"><img src="gambar/ikon-barubelajar.svg" width="64" height="64" alt="" loading="lazy"><strong>Satu tim</strong><p>membangun Barubelajar.id, platform belajar online</p></a>
+    <div class="petak"><img src="gambar/ikon-video.svg" width="64" height="64" alt="" loading="lazy"><strong>400+</strong><p>video pendek untuk Balamcubes, dari naskah sampai editing</p></div>
+    <div class="petak"><img src="gambar/ikon-kompetisi.svg" width="64" height="64" alt="" loading="lazy"><strong>500+</strong><p>peserta di 11 kompetisi online bersama Fanztime</p></div>
   </div>
 </section>
 </main>

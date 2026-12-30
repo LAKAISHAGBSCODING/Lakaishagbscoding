@@ -206,10 +206,10 @@ let bukaProyek;
   addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { buka(false); tombol.focus(); } });
 }
 
-// Keahlian: ganti bahasa, warna papan dan cuplikan kodenya ikut.
+// Keahlian: ganti bahasa, cuplikan kodenya ikut.
 {
   const papan = $('.papan'), tab = $$('[role=tab]', papan);
-  const ke = b => { tab.forEach(x => { const v = x === b; x.setAttribute('aria-selected', v); x.tabIndex = v ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !v; }); papan.dataset.kini = b.id.slice(2); };
+  const ke = b => { tab.forEach(x => { const v = x === b; x.setAttribute('aria-selected', v); x.tabIndex = v ? 0 : -1; $('#' + x.getAttribute('aria-controls')).inert = !v; }); };
   tab.forEach((b, i) => {
     b.onclick = () => ke(b);
     b.onkeydown = e => { const a = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!a) return; e.preventDefault(); const n = tab[(i + a + tab.length) % tab.length]; ke(n); n.focus(); };
@@ -218,6 +218,22 @@ let bukaProyek;
 }
 // Tautan proyek di Keahlian dan Tentang membuka lembar yang sama, tumbuh dari tempat yang diketuk.
 $$('[data-buka-dari]').forEach(a => a.onclick = e => { const el = a.classList.contains('petak') ? a : $('img', a); asal[a.dataset.bukaDari] = el; el === a || (el.tabIndex = -1); bukaProyek(e, a); });
+
+// Tema terang dan gelap. Pergantiannya melebar dari tombol yang ditekan, dan pilihannya diingat.
+{
+  const akar = document.documentElement, tombol = $$('.tema');
+  const label = () => { const g = akar.dataset.tema === 'gelap', t = `Pakai tema ${g ? 'terang' : 'gelap'}`; tombol.forEach(b => { b.setAttribute('aria-label', t); const s = $('span', b); if (s) s.textContent = g ? 'Tema terang' : 'Tema gelap'; }); };
+  const ubah = () => { const g = akar.dataset.tema !== 'gelap'; if (g) akar.dataset.tema = 'gelap'; else delete akar.dataset.tema; try { localStorage.setItem('tema', g ? 'gelap' : 'terang'); } catch {} label(); };
+  tombol.forEach(b => b.onclick = async () => {
+    if (tenang || !document.startViewTransition) return ubah();
+    const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, jari = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    akar.classList.add('ganti-tema');
+    const t = document.startViewTransition(ubah);
+    t.ready.then(() => akar.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${jari}px at ${x}px ${y}px)`] }, { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    await t.finished.catch(() => {}); akar.classList.remove('ganti-tema');
+  });
+  label();
+}
 
 $('#salin').onclick = async e => {
   const b = e.currentTarget;
