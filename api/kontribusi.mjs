@@ -11,7 +11,7 @@ const WARNA = {
 const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
 export async function ambil() {
-  const r = await fetch(`https://github.com/users/${AKUN}/contributions`, { headers: { 'user-agent': 'lakaishagbscoding.vercel.app', 'accept-language': 'en' }, signal: AbortSignal.timeout(8000) });
+  const r = await fetch(`https://github.com/users/${AKUN}/contributions`, { headers: { 'user-agent': 'lakaisha.my.id', 'accept-language': 'en' }, signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error('GitHub menjawab ' + r.status);
   const h = await r.text(), hari = [];
   for (const [td] of h.matchAll(/<td[^>]*data-date[^>]*>/g)) hari.push({ tanggal: td.match(/data-date="([\d-]+)"/)[1], tingkat: +td.match(/data-level="(\d)"/)[1] });
