@@ -14,7 +14,7 @@ if (akar.classList.contains('menyapa')) {
   const gerakkan = w => {
     if (!hidup) return;
     if (!kursor) { tx = Math.sin(w / 1700) * .6; ty = Math.cos(w / 2300) * .4; }
-    if (Math.abs(tx - x) + Math.abs(ty - y) > .001) { x += (tx - x) * .08; y += (ty - y) * .08; kartu.style.setProperty('--x', x.toFixed(4)); kartu.style.setProperty('--y', y.toFixed(4)); }
+    if (Math.abs(tx - x) + Math.abs(ty - y) > .001) { x += (tx - x) * .08; y += (ty - y) * .08; sapa.style.setProperty('--x', x.toFixed(4)); sapa.style.setProperty('--y', y.toFixed(4)); }
     requestAnimationFrame(gerakkan);
   };
   if (hidup) { if (kursor) sapa.addEventListener('pointermove', toleh, { passive: true }); requestAnimationFrame(gerakkan); }
