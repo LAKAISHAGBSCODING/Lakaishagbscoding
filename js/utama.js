@@ -261,3 +261,20 @@ $('#salin').onclick = async e => {
   try { await navigator.clipboard.writeText('faqihlakaishaputra36@gmail.com'); b.textContent = 'Tersalin'; } catch { b.textContent = 'Salin manual, ya'; }
   setTimeout(() => b.textContent = 'Salin email', 2200);
 };
+
+// Cerita proyek tampil di atas halaman ini, jadi musiknya terus jalan. Alamatnya ikut berubah, dan tombol kembali menutupnya.
+{
+  let layar = null;
+  const tutup = () => { if (!layar) return; const l = layar; layar = null; l.classList.add('bubar'); setTimeout(() => { l.close(); l.remove(); }, tenang ? 0 : 280); };
+  const buka = url => {
+    layar = buat('dialog', 'bioskop'); layar.setAttribute('aria-label', 'Cerita proyek');
+    const f = buat('iframe'); f.src = url; f.title = 'Cerita proyek'; f.onload = () => f.contentWindow.focus(); layar.append(f);
+    layar.addEventListener('cancel', e => { e.preventDefault(); history.back(); });
+    document.body.append(layar); layar.showModal(); history.pushState({ cerita: 1 }, '', url);
+  };
+  $$('.buka-cerita, .petak.utama').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); buka(a.pathname); }));
+  addEventListener('popstate', tutup);
+  // Dipanggil dari dalam cerita (cerita.js).
+  window.ceritaLain = url => { layar.firstChild.contentWindow.location.replace(url); history.replaceState({ cerita: 1 }, '', url); };
+  window.tutupCerita = () => history.back();
+}

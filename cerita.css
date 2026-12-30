@@ -8,7 +8,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background:#0a6cff url
 canvas{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 header{position:fixed;z-index:2;inset:max(14px,env(safe-area-inset-top)) 14px auto;display:flex;justify-content:space-between}
 .pil{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 24px;border-radius:25px;background:#ffffffd9;color:#0c1b33;font-size:17px;font-weight:600;text-decoration:none;transition:transform .35s cubic-bezier(.22,1.2,.36,1)}
-header .pil:first-child{padding-left:16px;font-weight:700}.pil svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+header span{display:flex;gap:8px}.musik{justify-content:center;width:50px;padding:0;border:0;cursor:pointer}.musik b{display:flex;align-items:center;gap:3px;height:20px}.musik u{width:3.5px;height:100%;border-radius:4px;background:#0a5be0;transform:scaleY(.22);transition:transform .3s}
+.nyala u{animation:irama .62s ease-in-out infinite alternate}.nyala u:nth-child(2){animation-duration:.45s}.nyala u:nth-child(3){animation-duration:.74s}.nyala u:nth-child(4){animation-duration:.53s}@keyframes irama{to{transform:scaleY(1)}}
+header>.pil:first-child{padding-left:16px;font-weight:700}.pil svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pil:active{transform:scale(.95)}.putih{background:#fff;color:#0a4fc0}.bening{background:#ffffff38;color:#fff}
 :focus-visible{outline:3px solid #ffb800;outline-offset:3px}
 section{display:flex;align-items:center;min-height:150svh;padding:0 clamp(24px,7vw,120px)}
@@ -21,4 +23,5 @@ p{margin:20px 0 0;max-width:25em;text-wrap:pretty}.aksi{display:flex;flex-wrap:w
  section{align-items:flex-end;padding-bottom:max(9svh,48px)}section>div{width:100%;max-width:560px}
  section:not(:first-child):not(:last-child){padding-bottom:34svh}.tengah{align-items:center;padding-bottom:0!important}h1,h2{font-size:clamp(36px,10.4vw,60px)}
 }
-@media(prefers-reduced-motion:reduce){.pil{transition:none}}
+@media(max-width:480px){header .pil{padding:0 18px;font-size:16px}header .musik{padding:0}}
+@media(prefers-reduced-motion:reduce){.nyala u{animation:none;transform:scaleY(.7)}.pil{transition:none}}
