@@ -20,4 +20,4 @@ Developer dan mahasiswa Ilmu Komputer Universitas Lampung. Saya membuat aplikasi
 
 Repo ini juga berisi kode web portofolio saya, ditulis dengan HTML, CSS, dan JavaScript tanpa framework.
 
-Musik latar dibuat khusus untuk halaman ini dengan instrumen FluidR3 (lisensi MIT). Backburner dan Halu diputar lewat pemutar resmi Spotify.
+Lagu dan sampul album diputar lewat pemutar resmi Spotify.
